@@ -1,0 +1,206 @@
+/* Lay out the battlefield, status bars, and control panels, including visual feedback and setup overlays. */
+/* DOC 001 — Set shared style values that rules lower in the file can reuse. */
+:root{font-family:"Segoe UI",Arial,sans-serif;--ink:#151715;--charcoal:#21211d;--gold:#ad8951;--line:#544631;--paper:#f4e8cf;--muted:#c7bba4;--teal:#477f77}
+/* DOC 002 — Style the matching screen elements: color, background, or visibility. */
+body{background:var(--ink);color:var(--paper)}
+/* DOC 003 — Style the matching screen elements: layout and placement; size and spacing. */
+.shell{width:100%;height:100dvh;min-height:530px;grid-template-columns:clamp(126px,13vw,190px) minmax(0,1fr) clamp(254px,22vw,320px);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"vitals vitals vitals" "turn arena side"}
+/* DOC 004 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; border, shape, or shadow. */
+.vitals{grid-area:vitals;display:grid;grid-template-columns:minmax(110px,.55fr) 1fr 1fr;align-items:center;gap:clamp(10px,3vw,40px);padding:8px clamp(12px,2vw,28px) 11px;background:linear-gradient(120deg,#1c1b17,#2d281f 50%,#191b19);border-bottom:1px solid var(--gold)}
+/* DOC 005 — Style the matching screen elements: color, background, or visibility; text appearance. */
+.crest{font:700 17px Georgia,serif;color:#f2d69b;letter-spacing:.065em}/* DOC 006 — Style the matching screen elements: layout and placement; size and spacing; text appearance. */.crest span{display:block;font-size:10px;margin-top:3px}
+/* DOC 007 — Style the matching screen elements: size and spacing; text appearance. */
+.meter .stat{margin:3px 0 4px;font-weight:700;font-variant-numeric:tabular-nums}/* DOC 008 — Style the matching screen elements: color, background, or visibility; size and spacing; border, shape, or shadow. */.meter .bar{height:10px;margin:0;border:1px solid #6a553a;background:#171615}/* DOC 009 — Style the matching screen elements: color, background, or visibility; visual movement. */.meter .bar i{background:linear-gradient(#e88a76,#9a3530);transition:width .24s cubic-bezier(.2,.72,.3,1)}/* DOC 010 — Style the matching screen elements: color, background, or visibility. */.meter .bar.stamina i{background:linear-gradient(#70beba,#296b6b)}
+/* DOC 011 — Style the matching screen elements: color, background, or visibility; layout and placement. */
+.scene{grid-area:arena;background:#202422}/* DOC 012 — Style the matching screen elements: layout and placement. */.scene-title{display:none}/* DOC 013 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; text appearance; border, shape, or shadow. */.scene .status{background:#161917e6;color:var(--muted);border:1px solid #77634570;bottom:10px;left:10px;right:auto;max-width:calc(100% - 20px);padding:5px 8px;font-size:11px}
+/* DOC 014 — Style the matching screen elements: color, background, or visibility; size and spacing; border, shape, or shadow. */
+.turn-rail,.side-rail{background:linear-gradient(140deg,var(--charcoal),var(--ink));border-color:var(--line);min-width:0}
+/* DOC 015 — Style the matching screen elements: layout and placement; size and spacing; border, shape, or shadow. */
+.turn-rail{grid-area:turn;border-left:0;border-right:1px solid var(--line);padding:12px 9px;overflow:auto}
+/* DOC 016 — Style the matching screen elements: layout and placement. */
+.side-rail{grid-area:side}
+/* DOC 017 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance; border, shape, or shadow. */
+.top{margin:0;padding:10px 8px;border:1px solid var(--gold);background:#292419;text-align:center}/* DOC 018 — Style the matching screen elements: color, background, or visibility; text appearance. */.top .timer{font-variant-numeric:tabular-nums;font-size:clamp(21px,2.7vw,34px);color:#fae2ac}
+/* DOC 019 — Style the matching screen elements: text appearance. */
+#turn-label{font-weight:800;letter-spacing:.055em}/* DOC 020 — Style the matching screen elements: color, background, or visibility. */.shell[data-local-turn="true"] #turn-label{color:#a0ded5}/* DOC 021 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance. */.turn-hint{font-size:12px;line-height:1.4;color:var(--muted);text-align:center;margin:10px 3px}/* DOC 022 — Style the matching screen elements: layout and placement; size and spacing. */.turn-actions{display:grid;gap:7px;margin-top:13px}
+/* DOC 023 — Style the matching screen elements: color, background, or visibility. */
+.muted,.control,.subtitle{color:var(--muted)}/* DOC 024 — Style the matching screen elements: color, background, or visibility. */.kicker{color:#daba82}/* DOC 025 — Style the matching screen elements: border, shape, or shadow. */.panel-header,.footer,.section{border-color:var(--line)}/* DOC 026 — Style the matching screen elements: size and spacing. */.panel-header{padding:10px 13px}/* DOC 027 — Style the matching screen elements: size and spacing; text appearance. */h1{font-family:Georgia,serif;margin:3px 0}
+/* DOC 028 — Style the matching screen elements: size and spacing. */
+.content{padding:5px 12px 12px}/* DOC 029 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow; visual movement. */button,.end{background:linear-gradient(#373026,#27231c);border-color:#886d45;color:var(--paper);transition:background-color .15s,border-color .15s,transform .1s}/* DOC 030 — Style the matching screen elements: visual movement. */button:not(:disabled):active{transform:translateY(1px)}/* DOC 031 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */button:not(:disabled):hover{background:#494031;border-color:#d4ae6b}/* DOC 032 — Style the matching screen elements: color, background, or visibility. */button:disabled{opacity:.54}
+/* DOC 033 — Style the matching screen elements: size and spacing. */
+.tabs{margin:8px 12px 3px}/* DOC 034 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */.tabs button.active,#arm-infusion:not(:disabled){background:#244440;border-color:#699e94}
+/* DOC 035 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.note,#armed-note{background:#2e281d;border-color:var(--gold);color:var(--paper)}
+/* DOC 036 — Style the matching screen elements: layout and placement; size and spacing. */
+#battle-shortcuts{display:grid;gap:7px;margin:8px 0 12px}/* DOC 037 — Style the matching screen elements: size and spacing. */#attack-hint{margin:0;min-height:1.2em}
+/* DOC 038 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing. */
+.shortcut-list{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:4px 8px;color:var(--muted);padding-bottom:6px}
+/* DOC 039 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; border, shape, or shadow. */
+kbd{border:1px solid #6b5a40;border-radius:4px;padding:0 4px;background:#181916;color:#ffedca;justify-self:start}
+/* DOC 040 — Style the matching screen elements: layout and placement; size and spacing. */
+.scene-feedback{position:absolute;left:10px;right:10px;top:9px;pointer-events:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}/* DOC 041 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; text appearance; border, shape, or shadow. */.scene-feedback .note,.scene-feedback p:not(:empty){display:block;max-width:100%;margin:0;padding:5px 8px;border-radius:4px;background:#1e201de8;border:1px solid #806b48;color:var(--paper);font-size:12px}/* DOC 042 — Style the matching screen elements: layout and placement. */.scene-feedback p:empty{display:none}
+/* DOC 043 — Style the matching screen elements: layout and placement. */
+.shell[data-phase="battle"] #tab-content,.shell[data-phase="battle"] .tabs{display:none}
+/* DOC 044 — Style the matching screen elements: size and spacing. */
+.footer{padding:8px}/* DOC 045 — Style the matching screen elements: size and spacing. */.footer .end{padding:6px}
+/* DOC 046 — Style the matching screen elements using the declarations in this block. */
+select,input{accent-color:var(--teal)}
+/* DOC 047 — Apply the rules inside this section only when this screen or device condition matches. */
+@media(max-width:740px){.shell{height:auto;grid-template-columns:105px minmax(0,1fr);grid-template-rows:auto minmax(350px,60vh) auto;grid-template-areas:"vitals vitals" "turn arena" "side side"}.side-rail{overflow:visible}.content{overflow:visible}.vitals{grid-template-columns:84px 1fr 1fr}.crest{font-size:13px}.crest span{font-size:8px}}
+/* DOC 048 — Apply the rules inside this section only when this screen or device condition matches. */
+@media(prefers-reduced-motion:reduce){button,.meter .bar i{transition:none}}
+/* DOC 049 — Style the matching screen elements: color, background, or visibility; text appearance. */
+.side-rail summary{cursor:pointer;color:#eed5a6;font-weight:650;font-size:13px}
+/* DOC 050 — Style the matching screen elements: size and spacing. */
+.side-rail details[open]>summary{margin-bottom:9px}
+/* DOC 051 — Style the matching screen elements: layout and placement; size and spacing. */
+.shell[data-phase="battle"] #move-controls{display:flex;gap:5px}/* DOC 052 — Style the matching screen elements: text appearance. */.shell[data-phase="battle"] #move-controls .wide{font-size:12px}
+/* Keep action results readable without covering the fighters. */
+/* DOC 053 — Style the matching screen elements: layout and placement; size and spacing. */
+.shell[data-phase=battle] .scene-feedback {
+  top:auto;bottom:12px;right:12px;left:auto;max-width:min(86%,450px);justify-content:flex-end
+}
+/* DOC 054 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.shell[data-phase=battle] .scene-feedback .note {
+  border-color:#b99157;background:#211d16ec;color:#fff1cd
+}
+/* DOC 055 — Style the matching screen elements: layout and placement. */
+.shell[data-phase=battle] .scene .status {display:none}
+/* DOC 056 — Style the matching screen elements: layout and placement. */
+.shell[data-phase=battle][data-connection-lost=true] .scene .status {display:block}
+
+/* The battle composition follows the draft: vitals / board / two control rails. */
+/* DOC 057 — Style the matching screen elements: layout and placement; size and spacing; border, shape, or shadow. */
+.battle-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* DOC 058 — Style the matching screen elements: size and spacing. */
+.shell[data-phase=battle] .side-rail .panel-header{padding:10px 12px 7px}
+/* DOC 059 — Style the matching screen elements: layout and placement; size and spacing. */
+.shell[data-phase=battle] #battle-shortcuts{display:block;margin:6px 0 0}
+/* DOC 060 — Style the matching screen elements: size and spacing; text appearance. */
+.shell[data-phase=battle] .shortcut-list{gap:5px 7px;padding:0;font-size:12px}
+/* DOC 061 — Style the matching screen elements: layout and placement; size and spacing; border, shape, or shadow. */
+.shell[data-phase=battle] .battle-actions{display:grid;gap:7px;margin:11px 0 0;padding-top:9px;border-top:1px solid #755a39}
+/* DOC 062 — Style the matching screen elements: layout and placement; size and spacing; text appearance. */
+.shell[data-phase=battle] .battle-actions button{font:700 17px Georgia,serif;display:flex;align-items:center;gap:9px;justify-content:flex-start;padding:7px 10px}
+/* DOC 063 — Style the matching screen elements using the declarations in this block. */
+.shell[data-phase=battle] .battle-actions button[disabled]{filter:saturate(.42)}
+/* DOC 064 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance; border, shape, or shadow. */
+.shell[data-phase=battle] #armed-note{margin-top:8px;padding:4px 2px;background:none;border:0;color:#a3e5da;font:700 15px Georgia,serif}
+/* DOC 065 — Style the matching screen elements: size and spacing; text appearance. */
+.shell[data-phase=battle] :is(#attack-hint,#combat-status){font-size:12px;line-height:1.35;margin:7px 0 0}
+/* DOC 066 — Style the matching screen elements: layout and placement. */
+.shell[data-phase=battle] #attack-hint:empty{display:none}
+/* DOC 067 — Style the matching screen elements: size and spacing. */
+.shell[data-phase=battle] .other-controls{margin-top:13px;padding-top:9px}
+/* DOC 068 — Style the matching screen elements: size and spacing. */
+.other-controls .shortcut-list{margin:6px 0 8px}
+/* DOC 069 — Style the matching screen elements: size and spacing. */
+.other-controls .control{margin-bottom:0}
+/* DOC 070 — Style the matching screen elements: size and spacing. */
+.shell[data-phase=battle] .turn-hint{margin:6px 3px 0}
+/* DOC 071 — Style the matching screen elements: layout and placement; size and spacing. */
+.shell[data-phase=battle] .scene-feedback{display:grid;justify-items:end;gap:4px}
+/* DOC 072 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; border, shape, or shadow. */
+.move-confirmation{
+  pointer-events:auto;display:flex;gap:5px;padding:4px;
+  border:1px solid #927345;background:#1b1c17ec;border-radius:5px;
+}
+/* DOC 073 — Style the matching screen elements: size and spacing; text appearance. */
+.move-confirmation button{padding:4px 9px;font-size:12px}
+/* DOC 074 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.move-confirmation #confirm-board-move{background:linear-gradient(#385852,#194041);border-color:#8fb6a8}
+/* DOC 075 — Style the matching screen elements: layout and placement; size and spacing. */
+.shell[data-phase=battle] .vitals{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:11px;gap:clamp(11px,3vw,39px)}
+/* DOC 076 — Style the matching screen elements: layout and placement. */
+.shell[data-phase=battle] .crest{display:none}
+/* DOC 077 — Style the matching screen elements: layout and placement; size and spacing. */
+.shell[data-phase=battle] .meter{display:grid;grid-template-columns:max-content 1fr;gap:8px;align-items:center}
+/* DOC 078 — Style the matching screen elements: layout and placement. */
+.shell[data-phase=battle] .meter .stat{display:contents}
+/* DOC 079 — Style the matching screen elements: layout and placement; text appearance. */
+.shell[data-phase=battle] .meter .stat span:first-child{grid-area:1/1;font-weight:700;font-family:Georgia,serif}
+/* DOC 080 — Style the matching screen elements: layout and placement; text appearance. */
+.shell[data-phase=battle] .meter .stat span:nth-child(2){grid-area:1/2;z-index:1;justify-self:center;font-size:12px;font-weight:700;text-shadow:0 1px 3px #111}
+/* DOC 081 — Style the matching screen elements: layout and placement; size and spacing. */
+.shell[data-phase=battle] .meter .bar{grid-area:1/2;height:17px}
+/* DOC 082 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; text appearance. */
+#rest-hint:not(:empty){display:block;margin:2px 0 0;font:italic 12px Georgia,serif;color:#e1d3bb}
+/* DOC 083 — Style the matching screen elements: layout and placement. */
+#rest-hint:empty{display:none}
+
+/* Reference arena trim and control hierarchy. Real labels and states remain dynamic. */
+/* DOC 084 — Style the matching screen elements: color, background, or visibility. */
+.shell[data-phase=battle] :is(.vitals,.turn-rail,.side-rail){
+  background:radial-gradient(ellipse at 50% 12%,#33302850,transparent 60%),linear-gradient(120deg,#22211d,#151716 75%);
+}
+/* DOC 085 — Style the matching screen elements: border, shape, or shadow. */
+.shell[data-phase=battle] .scene::after{
+  box-shadow:inset 0 0 45px 8px #080909a1, inset 0 0 17px #050608b3;
+  border-color:#a37d4f75;
+}
+/* DOC 086 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.shell[data-phase=battle] .turn-actions button,
+.shell[data-phase=battle] .battle-actions button{
+  background:linear-gradient(#484039,#27241e 57%,#211f1a);
+  border-color:#b38f5e;box-shadow:inset 0 1px 2px #f1d4a05e,inset 0 -2px 5px #110b07;
+}
+/* DOC 087 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.shell[data-phase=battle] #arm-infusion:not(:disabled){
+  background:linear-gradient(155deg,#356967,#164341 58%,#25413b);
+  box-shadow:inset 0 1px 5px #a6eddf70,inset 0 -2px 5px #122c29;
+}
+/* DOC 088 — Style the matching screen elements using the declarations in this block. */
+.shell[data-phase=battle] :is(.turn-actions,.battle-actions) button:not(:disabled):hover{filter:brightness(1.14)}
+/* DOC 089 — Style the matching screen elements: color, background, or visibility. */
+.turn-actions .turn-symbol,.turn-actions .shield-mark{color:#eecf96;vertical-align:middle}
+/* DOC 090 — Style the matching screen elements: layout and placement; size and spacing. */
+.turn-actions .shield-mark{width:15px;height:15px;display:inline-block}
+
+/* Pre-match focus: the active board stays sharp; peripheral chrome disappears. */
+/* DOC 091 — Style the matching screen elements: layout and placement. */
+.setup-periphery{display:none}
+/* DOC 092 — Style the matching screen elements: layout and placement. */
+.shell[data-online=true]:is([data-phase=deployment],[data-phase=countdown]){
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  grid-template-areas:"arena";
+}
+/* DOC 093 — Style the matching screen elements: layout and placement. */
+.shell[data-online=true]:is([data-phase=deployment],[data-phase=countdown]) :is(.vitals,.turn-rail,.side-rail){display:none}
+/* DOC 094 — Style the matching screen elements: color, background, or visibility; layout and placement. */
+.shell[data-online=true]:is([data-phase=deployment],[data-phase=countdown]) .setup-periphery{
+  display:block;position:absolute;inset:0;pointer-events:none;z-index:2;
+  -webkit-mask-image:radial-gradient(ellipse at center,transparent 51%,#0008 78%,black 100%);
+  mask-image:radial-gradient(ellipse at center,transparent 51%,#0008 78%,black 100%);
+  backdrop-filter:blur(4px) brightness(.62);background:#10121348;
+}
+/* DOC 095 — Style the matching screen elements: layout and placement. */
+.shell[data-online=true]:is([data-phase=deployment],[data-phase=countdown]) .scene-feedback{
+  top:auto;left:12px;right:12px;bottom:12px;z-index:6;display:grid;justify-items:center
+}
+/* DOC 096 — Style the matching screen elements: layout and placement. */
+.shell[data-online=true]:is([data-phase=deployment],[data-phase=countdown]) .scene-feedback #battle-event{display:none}
+/* DOC 097 — Style the matching screen elements: layout and placement. */
+.shell[data-online=true]:is([data-phase=deployment],[data-phase=countdown])[data-connection-lost=false] .scene .status{display:none}
+/* DOC 098 — Style the matching screen elements: layout and placement; size and spacing; text appearance; visual movement. */
+#spawn-overlay{
+  position:absolute;z-index:5;top:clamp(14px,3.4vh,31px);left:50%;transform:translateX(-50%);
+  width:min(90%,330px);text-align:center;pointer-events:none;
+}
+/* DOC 099 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; text appearance; border, shape, or shadow. */
+#spawn-prompt{
+  display:table;margin:0 auto;padding:7px 12px;color:#f9e7bd;font:700 clamp(14px,2.5vw,18px) Georgia,serif;
+  background:#181917e5;border:1px solid #876c44;border-radius:5px;box-shadow:0 3px 7px #0007
+}
+/* DOC 100 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; border, shape, or shadow. */
+#spawn-options{
+  display:inline-flex;pointer-events:auto;gap:6px;margin-top:7px;padding:5px;
+  background:#161915ed;border:1px solid #b08c53;border-radius:5px;box-shadow:0 4px 12px #0009
+}
+/* DOC 101 — Style the matching screen elements: size and spacing; text appearance. */
+#spawn-options button{font:700 15px Georgia,serif;padding:7px 10px}
+/* DOC 102 — Style the matching screen elements: color, background, or visibility; size and spacing; border, shape, or shadow. */
+#spawn-options .spawn-ready{background:linear-gradient(#37605a,#193e39);border-color:#a6c6ad;min-width:75px}
+/* DOC 103 — Style the matching screen elements: color, background, or visibility; text appearance. */
+#spawn-countdown{
+  color:#fbe1a6;font:700 46px Georgia,serif;text-shadow:0 2px 7px #000;
+}

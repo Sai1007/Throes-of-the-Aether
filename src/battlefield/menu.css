@@ -1,0 +1,39 @@
+/* Base menu layout, type and form styling shared by all menu screens. */
+/* DOC 001 — Set shared style values that rules lower in the file can reuse. */
+:root{color-scheme:dark;--paper:#fbefcf;--gold:#b78e54;--line:#705a3b;--muted:#cfbfa1;--element:#ef9350;--teal:#31625b}
+/* DOC 002 — Style the matching screen elements using the declarations in this block. */
+*{box-sizing:border-box}/* DOC 003 — Style the matching screen elements: layout and placement. */[hidden]{display:none!important}/* DOC 004 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; text appearance. */body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:18px;color:var(--paper);font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(#111514b0,#141612),radial-gradient(ellipse at 50% 28%,#73634c,#232b28 62%);background-attachment:fixed}
+/* DOC 005 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; border, shape, or shadow. */
+main{width:min(100%,37rem);background:linear-gradient(145deg,#302a20,#181a17 56%,#242018);border:1px solid var(--gold);box-shadow:0 0 0 4px #151916,0 20px 60px #080908a3;outline:1px solid #8a6d44;outline-offset:4px;border-radius:10px;position:relative}
+/* DOC 006 — Style the matching screen elements: size and spacing. */
+section{padding:clamp(18px,4vw,35px)}/* DOC 007 — Style the matching screen elements: visual movement. */section:not([hidden]){animation:enter .24s ease-out}/* DOC 008 — Define the stages of this animation; other style rules choose when to play it. */@keyframes enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+/* DOC 009 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance. */
+h1,h2{font-family:Georgia,serif;text-align:center;color:#f6d998;margin:8px 0 22px}/* DOC 010 — Style the matching screen elements: text appearance. */h1{font-size:clamp(32px,7vw,53px);line-height:1.04}/* DOC 011 — Style the matching screen elements: text appearance. */h1 small{font-weight:400;font-size:.59em}/* DOC 012 — Style the matching screen elements: text appearance. */h2{font-size:clamp(26px,5vw,38px)}
+/* DOC 013 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance. */
+.kicker{font-size:12px;color:#d4ad73;letter-spacing:.18em;font-weight:bold;text-align:center;margin:6px 0}
+/* DOC 014 — Style the matching screen elements: layout and placement; size and spacing. */
+nav{display:grid;gap:9px;max-width:260px;margin:24px auto 9px}/* DOC 015 — Style the matching screen elements: layout and placement. */.utilities{display:flex;justify-content:flex-end}/* DOC 016 — Style the matching screen elements: size and spacing; text appearance. */.utilities button{font-size:12px;min-height:32px}
+/* DOC 017 — Style the matching screen elements: layout and placement; size and spacing. */
+form{display:grid;gap:12px}/* DOC 018 — Style the matching screen elements: layout and placement; text appearance. */label{display:block;font-size:14px}/* DOC 019 — Style the matching screen elements: layout and placement; size and spacing. */label>input:not([type=radio],[type=checkbox]),select{display:block;width:100%;margin-top:5px}
+/* DOC 020 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance; border, shape, or shadow. */
+button,input,select,.player-choice{padding:9px 11px;border:1px solid #93764e;border-radius:6px;font:inherit;color:var(--paper);background:#2e291f}/* DOC 021 — Style the matching screen elements: size and spacing. */button,.player-choice{cursor:pointer;min-height:39px}
+/* DOC 022 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+button:hover:not(:disabled),.player-choice:hover{border-color:#f1ce8f;background:#45392a}/* DOC 023 — Style the matching screen elements: color, background, or visibility. */button:disabled{opacity:.45;cursor:default}
+/* DOC 024 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.primary,.player-choice:has(input:checked){background:linear-gradient(#315b55,#213c35);border-color:#80b8aa}
+/* DOC 025 — Style the matching screen elements: border, shape, or shadow. */
+:focus-visible{outline:2px solid #f2cd86;outline-offset:3px}
+/* DOC 026 — Style the matching screen elements: layout and placement; size and spacing; border, shape, or shadow. */
+fieldset{display:flex;gap:7px;margin:0;padding:10px;border:1px solid var(--line);border-radius:6px}/* DOC 027 — Style the matching screen elements: layout and placement; size and spacing. */.player-choice{flex:1;min-width:0}/* DOC 028 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing. */.player-choice small{display:block;color:var(--muted);margin:2px 0 0 19px}/* DOC 029 — Style the matching screen elements: size and spacing. */.player-choice input{margin:0 5px 0 0;accent-color:#9bd2bf}
+/* DOC 030 — Style the matching screen elements: layout and placement; size and spacing. */
+.character{display:grid;align-items:center;gap:12px;grid-template-columns:minmax(165px,1fr) minmax(95px,.8fr)}/* DOC 031 — Style the matching screen elements: size and spacing. */#fighter-preview{width:100%;max-height:255px}/* DOC 032 — Style the matching screen elements: layout and placement; size and spacing. */.stat-row{display:grid;grid-template-columns:1fr 34px 32px 34px;align-items:center;gap:3px;margin:4px 0}/* DOC 033 — Style the matching screen elements: size and spacing. */.stat-row button{padding:2px;min-height:32px}/* DOC 034 — Style the matching screen elements: text appearance. */.stat-row output{text-align:center;font-variant-numeric:tabular-nums}
+/* DOC 035 — Style the matching screen elements: layout and placement; size and spacing. */
+.loadout,.row{display:flex;gap:8px;margin-top:8px}/* DOC 036 — Style the matching screen elements: layout and placement; size and spacing. */.loadout>* ,.row>*{flex:1;min-width:0}
+/* DOC 037 — Style the matching screen elements: color, background, or visibility; text appearance. */
+.quiet{color:var(--muted);font-size:13px}/* DOC 038 — Style the matching screen elements: color, background, or visibility; size and spacing. */.live{min-height:1.2em;margin:0;color:#f4caab}/* DOC 039 — Style the matching screen elements: size and spacing; border, shape, or shadow. */.check{padding:12px;border:1px solid var(--line)}/* DOC 040 — Style the matching screen elements using the declarations in this block. */.check input{accent-color:#9bd2bf}
+/* DOC 041 — Apply the rules inside this section only when this screen or device condition matches. */
+@media(prefers-reduced-motion:reduce){section:not([hidden]){animation:none}}
+/* DOC 042 — Style the matching screen elements: color, background, or visibility. */
+main{background:linear-gradient(145deg,#302a20ef,#181a17f5 56%,#242018f5)}
+/* DOC 043 — Style the matching screen elements: color, background, or visibility. */
+body{background-image:linear-gradient(#10161130,#11151066),url("art/menu-ruins.jpg");background-color:#212522;background-size:cover;background-position:center}

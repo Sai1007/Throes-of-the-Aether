@@ -1,0 +1,88 @@
+/* Arrange the name field, player-seat buttons, and Enter Battlefield control. */
+/* Step 4 only: a reference-style Player Select screen. */
+/* DOC 001 — Style the matching screen elements: color, background, or visibility; size and spacing. */
+body:has(section[data-screen=seat]:not([hidden])) {padding:0;background:#18191a}
+/* DOC 002 — Style the matching screen elements: color, background, or visibility; size and spacing; border, shape, or shadow. */
+main:has(>section[data-screen=seat]:not([hidden])) {
+  width:100%;margin:0;padding:0;clip-path:none;background:none;border:0;outline:none;
+}
+/* DOC 003 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; border, shape, or shadow. */
+main>section.seat-screen {
+  position:relative;display:grid;place-items:center;min-height:100dvh;
+  width:100%;margin:0;padding:63px 20px 36px;clip-path:none;
+  background:
+    radial-gradient(ellipse at 50% 45%,#131917e3 5%,#181a1bb5 34%,transparent 72%),
+    linear-gradient(#1719189b,#18191a36 60%,#111315ab),
+    url("art/menu-ruins.jpg") center / cover no-repeat;
+}
+/* DOC 004 — Style the matching screen elements: layout and placement; border, shape, or shadow. */
+.seat-screen::before {
+  content:"";position:absolute;inset:clamp(5px,1.4vw,19px);pointer-events:none;
+  border:1px solid #b58e56;border-radius:9px;box-shadow:inset 0 0 0 1px #2a221b,0 0 0 1px #2a221b;
+}
+/* DOC 005 — Style the matching screen elements: color, background, or visibility; layout and placement; text appearance. */
+.seat-screen .seat-back {
+  position:absolute;top:clamp(16px,3vw,39px);left:clamp(16px,3vw,39px);
+  font:700 15px Georgia,serif;background:#1a1d1ae8;
+}
+/* DOC 006 — Style the matching screen elements: size and spacing; text appearance. */
+.seat-screen .seat-back span {font:700 19px Georgia,serif;margin-right:3px}
+/* DOC 007 — Style the matching screen elements: size and spacing. */
+.seat-screen .seat-content {width:min(100%,480px)}
+/* DOC 008 — Style the matching screen elements: layout and placement; size and spacing. */
+.seat-screen #join-form {display:grid;gap:8px}
+/* DOC 009 — Style the matching screen elements: color, background, or visibility; text appearance. */
+.seat-screen :is(.name-caption,legend) {
+  color:#fae7c0;font:italic 700 clamp(21px,3vw,32px) Georgia,serif;
+  text-shadow:0 3px 8px #0b0b0b;
+}
+/* DOC 010 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance; border, shape, or shadow. */
+.seat-screen #player-name {
+  width:100%;height:clamp(45px,7dvh,58px);margin:0;padding:9px 14px;
+  border:1px solid #c5a168;border-radius:6px;background:#181b1de8;color:#fff1ce;
+  font:clamp(17px,2.4vw,24px) Georgia,serif;box-shadow:inset 0 0 0 1px #69502f,0 2px 7px #080909a0;
+}
+/* DOC 011 — Style the matching screen elements: color, background, or visibility. */
+.seat-screen #player-name::placeholder {color:#abaeb0;opacity:1}
+/* DOC 012 — Style the matching screen elements: size and spacing. */
+.seat-screen .ornament {width:94%;max-width:none;margin:18px 0 12px}
+/* DOC 013 — Style the matching screen elements: layout and placement; size and spacing; border, shape, or shadow. */
+.seat-screen fieldset {
+  border:0;margin:0;padding:0;min-inline-size:0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+}
+/* DOC 014 — Style the matching screen elements: size and spacing. */
+.seat-screen legend {padding:0;margin:0 0 12px}
+/* DOC 015 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; text appearance. */
+.seat-screen .player-choice {
+  position:relative;display:grid;place-items:center;min-height:clamp(44px,7.5dvh,62px);
+  padding:7px 4px;font:700 clamp(18px,3.2vw,28px) Georgia,serif;
+  background:linear-gradient(#39362f,#211f1a);
+}
+/* DOC 016 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.seat-screen .player-choice:has(input:checked) {
+  background:linear-gradient(#3b635d,#13322e);
+  border-color:#ace9d9;
+  box-shadow:inset 0 0 0 1px #71bcaf77,inset 0 2px 8px #6cc5b378,0 0 9px #53897e5c;
+}
+/* DOC 017 — Style the matching screen elements: border, shape, or shadow. */
+.seat-screen .player-choice:has(input:focus-visible) {outline:2px solid #ffe7aa;outline-offset:3px}
+/* DOC 018 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; border, shape, or shadow. */
+.seat-screen .seat-enter {
+  justify-self:center;width:min(63%,290px);
+  min-height:0;padding:0;margin-top:20px;border:0;background:none;box-shadow:0 3px 10px #0b0b0cc0;
+}
+/* DOC 019 — Style the matching screen elements: layout and placement; size and spacing. */
+.seat-screen .seat-enter svg {display:block;width:100%;height:auto;pointer-events:none}
+/* DOC 020 — Style the matching screen elements: color, background, or visibility. */
+.seat-screen .seat-enter:hover:not(:disabled) {background:none;filter:brightness(1.15)}
+/* DOC 021 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance. */
+.seat-screen #seat-host {
+  text-align:center;color:#dbcdb2;margin:4px 0 0;overflow-wrap:anywhere;text-shadow:0 2px 4px #0a0a0a;
+}
+/* DOC 022 — Apply the rules inside this section only when this screen or device condition matches. */
+@media(max-height:520px){
+  main>section.seat-screen{padding-top:46px;padding-bottom:17px}
+  .seat-screen .ornament{margin:8px 0}
+  .seat-screen .seat-enter{margin-top:10px}
+}

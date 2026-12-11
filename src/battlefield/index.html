@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Throes of the Aether | GA2 Battlefield</title>
+  <title>Throes of the Aether | Battlefield</title>
+  <!-- These base styles position the battlefield and controls. The linked style files add the finished appearance. -->
+<!-- DOC 001 — Sets default page dimensions, control behavior and spacing before the linked CSS overrides it. -->
   <style>
+/* DOC 002 — Provide the base canvas, status, panel, and small-screen layout. */
     :root { color-scheme: dark; font-family: Segoe UI, Arial, sans-serif; }
     * { box-sizing: border-box; }
     body { margin:0; background:#101720; color:#f0f2f3; }
@@ -12,6 +15,14 @@
     .scene { position:relative; min-width:0; overflow:hidden; background:#9da9ab; }
     canvas { width:100%; height:100%; display:block; cursor:grab; touch-action:none; }
     canvas:active { cursor:grabbing; }
+    canvas:focus-visible { outline:1px solid #8fc8d084; outline-offset:-2px; }
+    .input-flash { position:absolute; pointer-events:none; width:24px; height:24px; border-radius:7px;
+      transform:translate(-50%,-50%); background:#d230304f; border:1px solid #ff8284; z-index:4; opacity:0; }
+    .input-flash.flash { animation:invalid-input .32s ease-out; }
+    @keyframes invalid-input { 0%,30% { opacity:1; } 100% { opacity:0; } }
+    @media(prefers-reduced-motion: reduce) { .input-flash.flash { animation-timing-function:step-end; } }
+    #armed-note { color:#ffe2b4; font-weight:700; background:#39294b; border-left:3px solid #ffc98d; padding:.5rem; border-radius:.25rem; }
+    #battle-shortcuts { font-size:12px; line-height:1.46; }
     .scene-title { position:absolute; top:14px; left:16px; pointer-events:none; background:#14212bcc; border:1px solid #ffffff2b; border-radius:8px; padding:10px 13px; }
     .scene-title strong { font-size:15px; letter-spacing:.02em; }
     .scene-title small { display:block; color:#d3dadf; font-size:12px; margin-top:4px; }
@@ -43,56 +54,201 @@
     .control { margin:8px 0; font-size:12px; color:#bdccd4; line-height:1.5; }
     .footer { padding:13px; border-top:1px solid #34434f; }
     .end { background:#314453; color:#e9eeee; width:100%; }
+    [hidden] { display:none !important; }
+    #return-menu { display:block; margin-top:8px; color:#c5d8ff; font-size:13px; text-align:center; }
+    .stat-editor-row { display:grid; grid-template-columns:1fr 36px 40px 36px; align-items:center; gap:5px; margin:5px 0; }
+    .stat-editor-row output { text-align:center; font-variant-numeric:tabular-nums; }
+    .stat-editor-row button { padding:4px 2px; }
+    #stat-editor summary { cursor:pointer; color:#eddcae; }
+    #setup-controls select { display:block; width:100%; padding:6px; }
     .note { padding:9px; background:#273743; border-left:3px solid #c2af77; margin:10px 0; color:#d9dfe4; font-size:12px; line-height:1.5; }
     @media(max-width:790px) { .shell { grid-template-columns:minmax(0, 1fr) 245px; } .scene-title strong { font-size:12px; } .tabs button { font-size:10px; } }
   </style>
+  <link rel="stylesheet" href="hud.css">
+  <link rel="stylesheet" href="aether-theme.css">
+  <link rel="stylesheet" href="deployment-options.css">
+  <link rel="stylesheet" href="blueprint-hud.css">
+  <link rel="stylesheet" href="battle-top-frame.css">
 </head>
 <body>
   <div class="shell">
+    <!-- Top bar: grid.js updates the HP and stamina numbers and the width of each fill bar. -->
+<!-- DOC 003 — The text and bars display the local fighter’s latest resources. -->
+    <header class="vitals" aria-label="Your fighter’s resources">
+      <span class="battle-plaque" aria-hidden="true">05. Battle (Game)</span>
+      <div class="crest">THROES <span>OF THE AETHER</span></div>
+      <div class="meter"><div class="stat"><span>HP</span><span id="ownHP">100 / 100</span></div><div class="bar"><i id="hpBar"></i></div></div>
+      <div class="meter">          <div class="stat"><span>STA</span><span id="ownSTA">100 / 100</span></div><div class="bar stamina"><i id="staBar"></i></div></div>
+    </header>
+    <!-- Left panel: whose turn it is, the time remaining, and the buttons that end or use a turn. -->
+<!-- DOC 004 — Shows the turn timer and Rest, Defend, and End Turn buttons. -->
+    <aside class="turn-rail" aria-label="Turn actions">
+      <div class="top"><div class="muted" id="turn-label">MATCH SETUP</div>
+        <div class="timer-face"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m7 1 2-2m-9 5v5l3 2"/></svg><div id="turn-clock" class="timer">--:--</div></div><div id="turn-usage" class="battle-sr-only"></div></div>
+      <div id="combat-controls" class="turn-actions" hidden>
+        <button type="button" data-battle-action="rest" aria-label="Rest" aria-describedby="rest-hint"><span class="turn-symbol" aria-hidden="true">⊘</span> Rest<small id="rest-hint"></small></button>
+        <button type="button" data-battle-action="defend"><svg class="shield-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 14 4v4c0 3-2.5 5-6 7-3.5-2-6-4-6-7V4Zm0 2v10c2.7-1.7 4.3-3.3 4.3-5.4V5Z" fill="currentColor"/></svg> Defend</button>
+                <button class="end" id="end-turn" type="button" disabled><span class="turn-symbol" aria-hidden="true">⇄</span> End Turn</button>
+
+      </div>
+    </aside>
     <div class="scene">
-      <canvas id="glCanvas" aria-label="3D battlefield"></canvas>
-      <div class="scene-title"><strong>THROES OF THE AETHER</strong><small>GA2 · Character Placement Preview</small></div>
+      <!-- WebGL draws the 3D world into this canvas. The buttons and status text are separate HTML elements. -->
+<!-- DOC 005 — WebGL draws the arena here; status text and buttons are ordinary HTML outside it. -->
+      <canvas id="glCanvas" tabindex="0" aria-label="3D battlefield" aria-describedby="battle-shortcuts"></canvas>
+      <!-- A brief visual hint for an illegal board click; it does not stop the game or spend stamina. -->
+      <div id="input-flash" class="input-flash" aria-hidden="true"></div>
+      <div class="scene-title"><strong>THROES OF THE AETHER</strong><small>Turn-based tactical battle</small></div>
+      <div class="scene-feedback">
+        <p id="battle-event" class="note" role="status"></p>
+        <p class="muted" id="placementResult" role="status"></p>
+        <!-- A tile can be selected without moving. These buttons confirm or cancel the selection. -->
+<!-- DOC 006 — Shows the buttons to commit or cancel a previewed route. -->
+        <div id="move-confirmation" class="move-confirmation" hidden>
+          <button type="button" id="confirm-board-move">Move</button>
+          <button type="button" id="cancel-move">Cancel</button>
+        </div>
+      </div>
+      <div class="setup-periphery" aria-hidden="true"></div>
+      <!-- Before the match, the player chooses a starting tile, then confirms Ready or picks another tile. -->
+<!-- DOC 007 — Displays placement instructions, Ready, Change Position, and countdown. -->
+      <section id="spawn-overlay" hidden aria-label="Choose a starting tile">
+        <p id="spawn-prompt" role="status">Choose a highlighted tile</p>
+        <div id="spawn-options" hidden>
+          <button type="button" class="spawn-ready" id="spawn-ready">Ready</button>
+          <button type="button" id="spawn-change">Change position</button>
+        </div>
+        <div id="spawn-countdown" hidden aria-live="off"></div>
+      </section>
       <div id="status" class="status">Loading 3D battlefield…</div>
     </div>
-    <aside>
-      <div class="panel-header"><div class="kicker">BATTLEFIELD PROTOTYPE</div><h1>Battle HUD</h1><div class="subtitle">Character placement integration · combat later</div></div>
-      <div class="top"><div class="muted">TURN TIMER · PLACEHOLDER</div><div class="timer">00:30</div><div class="muted">Character positions connected · turns pending</div></div>
+    <!-- Right panel: different controls appear here during setup and during an active battle. -->
+<!-- DOC 008 — Holds loadout, setup, combat actions and other settings. -->
+    <aside class="side-rail">
+      <div class="panel-header"><h1>Controls</h1></div>
       <div class="tabs" role="tablist">
         <button class="active" data-tab="Movement" aria-selected="true">Move</button>
         <button data-tab="Combat" aria-selected="false">Combat</button>
-        <button data-tab="Abilities" aria-selected="false">Abilities</button>
+        <button data-tab="Abilities" aria-selected="false">Infusions</button>
         <button data-tab="Actions" aria-selected="false">Actions</button>
       </div>
       <div class="content">
-        <div id="tab-content" class="note">Movement controls will be connected after the battlefield is integrated with the game state.</div>
-        <div class="section"><h2>Character preview</h2>
-          <label for="viewPlayer" class="muted">This browser's viewpoint</label>
+        <div id="tab-content" class="note">Choose a loadout and ready both players.</div>
+        <!-- Choose a weapon and element and spend optional stat points before locking in. -->
+<!-- DOC 009 — Shows weapon, element and stats during deployment only. -->
+        <div id="setup-controls" class="section">
+          <h2>Ready for battle</h2>
+          <div class="btns">
+            <label class="muted">Weapon <select id="battle-weapon"></select></label>
+            <label class="muted">Element <select id="battle-element"></select></label>
+          </div>
+          <p id="loadout-stats" class="muted"></p>
+          <details id="stat-editor">
+            <summary>Customize fighter stats</summary>
+            <p id="stat-budget" class="muted" aria-live="polite"></p>
+            <div id="stat-lines"></div>
+            <p class="muted">Stamina stays at 100 for both fighters in this beta.</p>
+            <button type="button" id="reset-stats">Reset stats</button>
+          </details>
+          <!-- Independent slot for the team appearance editor; not part of point allocation. -->
+          <div id="appearance-controls" hidden></div>
+          <button type="button" class="wide" id="ready-player">Ready</button>
+          <p id="ready-summary" class="muted"></p>
+        </div>
+        <!-- Read the shortcuts and see whether an infusion is armed or an attack is unavailable. -->
+<!-- DOC 010 — Shows in-match bindings and available attacks and infusions. -->
+        <div id="battle-shortcuts" class="muted" hidden>
+          <div class="shortcut-list">
+            <div class="move-keycaps"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><span>Select tile</span>
+            <kbd>Enter</kbd><span>Confirm move</span>
+            <kbd>E</kbd><span>Infuse</span>
+            <kbd>F / Click</kbd><span>Attack</span>
+          </div>
+          <div class="battle-actions">
+            <button type="button" id="arm-infusion" class="action-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h12c4 0 4-5 1-5-1 0-2 1-2 2M1 12h18c4 0 4 5 1 5-1 0-2-1-2-2M3 16h7c4 0 4 5 1 5"/></svg><span id="infuse-text">Infuse</span></button>
+            <button type="button" data-battle-action="attack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 5-5m-5-2 7 7m-3-7L18 3l3 0v3L11 16m-7 4-2 2"/></svg><span id="attack-text">Attack</span></button>
+          </div>
+          <p id="attack-hint" class="muted"></p>
+          <div id="armed-note" role="status" hidden></div>
+          <div id="combat-status" role="status" hidden></div>
+        </div>
+        <!-- Displays the current viewpoint, fighter information, and alternate coordinate inputs for placing a piece. -->
+        <div class="section" id="deployment-character"><h2>Character status</h2>
+          <label for="viewPlayer" id="viewpoint-label" class="muted">This browser's viewpoint</label>
           <select id="viewPlayer" style="width:100%;padding:8px;background:#344958;color:white;border:1px solid #566a7b;border-radius:6px;margin-top:5px">
             <option value="player1">Player 1</option><option value="player2">Player 2</option>
           </select>
           <div class="stat"><span id="ownName">Own character</span><span id="ownPosition">(4, 0)</span></div>
-          <div class="stat"><span>HP</span><span id="ownHP">100 / 100</span></div><div class="bar"><i id="hpBar"></i></div>
-          <div class="stat"><span>Stamina</span><span id="ownSTA">10 / 10</span></div><div class="bar stamina"><i id="staBar"></i></div>
           <div class="muted" id="opponentInfo">Opponent HP: 100 / 100</div>
-          <div class="note">GA2 placement test only (not movement): click a battlefield tile or change coordinates, then click Place. Your opponent appears red.</div>
-          <div class="btns"><label class="muted">X (0–9)<input id="placeX" type="number" min="0" max="9" value="4" style="width:100%"></label><label class="muted">Z (0–9)<input id="placeZ" type="number" min="0" max="9" value="0" style="width:100%"></label></div>
-          <div class="muted">Click a battlefield tile to select it.</div>
-          <button class="wide" id="placePlayer">Place player (test)</button><div class="muted" id="placementResult" aria-live="polite"></div>
+          <div id="move-controls">
+            <div class="btns" id="move-coordinates"><label class="muted">X (0–9)<input id="placeX" type="number" min="0" max="9" value="5" style="width:100%"></label><label class="muted">Z (0–9)<input id="placeZ" type="number" min="0" max="9" value="0" style="width:100%"></label></div>
+            <button class="wide" id="placePlayer">Choose spawn tile</button>
+          </div>
         </div>
-        <div class="section"><h2>Battlefield controls</h2>
-          <div class="btns"><button id="reset">Reset Camera (R)</button><button id="projection">Perspective (P)</button></div>
-          <div class="btns"><button id="follow" disabled title="Available when characters are integrated">Follow: Later</button><button id="layout" title="Preview another valid layout; in actual matches the server will generate it automatically">Preview New Map</button></div>
-          <p class="control"><b>Left-drag</b> orbit + tilt<br><b>Right-drag</b> pan<br><b>Wheel</b> zoom<br><b>R</b> reset · <b>P</b> projection</p>
-          <div id="layout-info" class="muted"></div>
-        </div>
+        <!-- Expand this section for camera and audio settings that do not change the other player's view. -->
+<!-- DOC 011 — Toggles camera and audio options without changing the shared match. -->
+        <details class="section other-controls">
+          <summary>Other controls</summary>
+          <div class="shortcut-list">
+            <kbd>P</kbd><span>Switch camera view</span>
+            <kbd>R</kbd><span>Recenter camera</span>
+            <kbd>Esc</kbd><span>Clear selection</span>
+          </div>
+          <div class="btns"><button id="reset">Reset Camera</button><button id="projection">Perspective (P)</button></div>
+          <button class="wide" id="combat-camera-toggle" type="button" aria-pressed="true">Combat camera: On</button>
+          <span id="combat-camera-status" class="battle-sr-only" hidden>Perspective close-up</span>
+          <button class="wide" id="sound-toggle" type="button" aria-pressed="true">Game audio: On</button>
+          <button class="wide" id="layout" title="Offline preview only; online layouts are server-generated">Preview New Map</button>
+          <p class="control"><b>Left-drag</b> orbit · <b>Right-drag</b> pan · <b>Wheel</b> zoom</p>
+          <div id="layout-info" class="battle-sr-only"></div>
+        </details>
       </div>
-      <div class="footer"><button class="end" disabled>End Turn · Gameplay Not Connected</button></div>
+      <!-- At match end, start a rematch or go back to the game menu. -->
+<!-- DOC 012 — Prompts players to rematch or return to the menu. -->
+      <div class="footer" id="battle-footer">
+        <button class="end" id="rematch" type="button" hidden>Rematch</button>
+        <a id="return-menu" href="menu.html" hidden>Return to Menu</a>
+      </div>
     </aside>
   </div>
+  <!-- Load the supporting files first. grid.js runs last and connects them to this page. -->
+<!-- DOC 013 — Load ../character/character.js so its data or functions are ready for the scripts that follow. -->
   <script src="../character/character.js"></script>
+<!-- DOC 014 — Load characterAdapter.js so its data or functions are ready for the scripts that follow. -->
   <script src="characterAdapter.js"></script>
+<!-- DOC 015 — Load ../gameplay/gameState.js so its data or functions are ready for the scripts that follow. -->
   <script src="../gameplay/gameState.js"></script>
+<!-- DOC 016 — Load ../gameplay/battleRules.js so its data or functions are ready for the scripts that follow. -->
+  <script src="../gameplay/battleRules.js"></script>
+<!-- DOC 017 — Load layout.js so its data or functions are ready for the scripts that follow. -->
   <script src="layout.js"></script>
+<!-- DOC 018 — Load multiplayer.js so its data or functions are ready for the scripts that follow. -->
+  <script src="multiplayer.js"></script>
+<!-- DOC 019 — Load characterRig.js so its data or functions are ready for the scripts that follow. -->
+  <script src="characterRig.js"></script>
+<!-- DOC 020 — Load art/characterAppearance.js so its data or functions are ready for the scripts that follow. -->
+  <script src="art/characterAppearance.js"></script>
+<!-- DOC 021 — Load art/fighterMesh.js so its data or functions are ready for the scripts that follow. -->
+  <script src="art/fighterMesh.js"></script>
+<!-- DOC 022 — Load roundVision.js so its data or functions are ready for the scripts that follow. -->
+  <script src="roundVision.js"></script>
+<!-- DOC 023 — Load infusionFx.js so its data or functions are ready for the scripts that follow. -->
+  <script src="infusionFx.js"></script>
+<!-- DOC 024 — Load battleMotionFx.js so its data or functions are ready for the scripts that follow. -->
+  <script src="battleMotionFx.js"></script>
+<!-- DOC 025 — Load art/ruinsBackdrop.js so its data or functions are ready for the scripts that follow. -->
+  <script src="art/ruinsBackdrop.js"></script>
+<!-- DOC 026 — Load art/blueprintArena.js so its data or functions are ready for the scripts that follow. -->
+  <script src="art/blueprintArena.js"></script>
+<!-- DOC 027 — Load battleInput.js so its data or functions are ready for the scripts that follow. -->
+  <script src="battleInput.js"></script>
+<!-- DOC 028 — Load combatCamera.js so its data or functions are ready for the scripts that follow. -->
+  <script src="combatCamera.js"></script>
+<!-- DOC 029 — Load dungeonCamera.js so its data or functions are ready for the scripts that follow. -->
+  <script src="dungeonCamera.js"></script>
+<!-- DOC 030 — Load gameAudio.js so its data or functions are ready for the scripts that follow. -->
+  <script src="gameAudio.js"></script>
+<!-- DOC 031 — Load grid.js so its data or functions are ready for the scripts that follow. -->
   <script src="grid.js"></script>
 </body>
 </html>

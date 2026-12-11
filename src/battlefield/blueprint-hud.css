@@ -1,0 +1,168 @@
+/* Apply the gold-framed battle layout to the live controls. The click targets are still real HTML buttons. */
+/* New blueprint frame, laid out around live controls rather than an image. */
+/* DOC 001 — Style the matching screen elements: layout and placement. */
+.battle-plaque{display:none}
+/* DOC 002 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; border, shape, or shadow. */
+.shell[data-phase=battle]{
+  --gilt:#bc9157;--edge:#7e603c;--champagne:#f8dfad;
+  --metal:linear-gradient(135deg,#81603a,#eaca8a 32%,#947042 53%,#dfae6b 72%,#715134);
+  --inkwell:radial-gradient(ellipse at 45% -12%,#252923,#101313 70%);
+  --map-art:Georgia,"Times New Roman",serif;
+  box-sizing:border-box;min-height:0;width:100%;height:100dvh;
+  display:grid;grid-template-areas:"vitals vitals vitals" "turn arena side";
+  grid-template-columns:clamp(112px,16.5vw,330px) minmax(0,1fr) clamp(164px,18vw,350px);
+  grid-template-rows:auto minmax(0,1fr);
+  border:2px solid #a5804c;border-radius:11px;
+  padding:0 clamp(6px,1vw,20px) clamp(6px,1vw,20px);
+  background:#111614;box-shadow:inset 0 0 0 2px #282723, inset 0 0 0 3px #57452f;
+  color:var(--champagne);
+}
+/* DOC 003 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; border, shape, or shadow. */
+.shell[data-phase=battle] .vitals{
+  position:relative;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,65px);
+  margin-inline:calc(-1 * clamp(6px,1vw,20px));
+  padding:clamp(25px,5.3vh,64px) clamp(15px,18.5vw,360px) clamp(7px,1.6vh,18px);
+  background:linear-gradient(90deg,#151816,#201f1b 52%,#121615);
+  border-block:0 1px solid var(--edge);
+}
+/* DOC 004 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; text appearance; border, shape, or shadow. */
+.shell[data-phase=battle] .battle-plaque{
+  display:block;position:absolute;left:clamp(5px,1vw,17px);top:0;isolation:isolate;
+  color:var(--champagne);background:var(--metal);
+  padding:clamp(4px,.6vh,9px) clamp(22px,2.6vw,50px) clamp(4px,.6vh,9px) clamp(8px,1.4vw,25px);
+  font:700 clamp(11px,1.45vw,27px)/1 var(--map-art);text-transform:uppercase;
+  clip-path:polygon(7px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,0 7px);
+}
+/* DOC 005 — Style the matching screen elements: color, background, or visibility; layout and placement; border, shape, or shadow. */
+.shell[data-phase=battle] .battle-plaque::before{
+  position:absolute;inset:1px 2px;z-index:-1;content:"";background:linear-gradient(#303029,#181916);
+  clip-path:inherit;
+}
+/* DOC 006 — Style the matching screen elements: size and spacing; border, shape, or shadow. */
+.shell[data-phase=battle] .meter .bar{
+  height:clamp(13px,2.2vh,25px);outline:0;border:1px solid #bc965f;border-radius:4px;
+  box-shadow:0 0 0 1px #0a0b09, inset 0 0 0 1px #382b20;
+}
+/* DOC 007 — Style the matching screen elements: color, background, or visibility. */
+.shell[data-phase=battle] .meter .bar i{background:linear-gradient(#ec8d75 0%,#b5392b 34%,#721f17 70%,#b84031 100%)}
+/* DOC 008 — Style the matching screen elements: color, background, or visibility. */
+.shell[data-phase=battle] .meter .bar.stamina i{background:linear-gradient(#83d8d7,#248e99 32%,#125260 69%,#177d85)}
+/* DOC 009 — Style the matching screen elements: text appearance. */
+.shell[data-phase=battle] .meter .stat span{font-family:var(--map-art)!important}
+/* DOC 010 — Style the matching screen elements: text appearance. */
+.shell[data-phase=battle] .meter .stat span:first-child{font-size:clamp(12px,1.36vw,25px)}
+/* DOC 011 — Style the matching screen elements: text appearance. */
+.shell[data-phase=battle] .meter .stat span:nth-child(2){font-size:clamp(11px,1.16vw,23px);line-height:1}
+/* DOC 012 — Style the matching screen elements: color, background, or visibility; size and spacing. */
+.shell[data-phase=battle] .scene{min-height:0;background:#12191a}
+/* DOC 013 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.shell[data-phase=battle] .scene::after{
+  border:0;box-shadow:none;
+  background:radial-gradient(ellipse at 50% 49%,transparent 43%,#080d1036 72%,#070b0de8 100%);
+}
+/* DOC 014 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.shell[data-phase=battle] :is(.turn-rail,.side-rail){
+  overflow:auto;border:1px solid #9b7547;border-radius:9px;
+  background:var(--inkwell);
+  box-shadow:inset 0 0 0 1px #473926, inset 0 0 20px #0007;
+}
+/* DOC 015 — Style the matching screen elements: color, background, or visibility; size and spacing. */
+.shell[data-phase=battle] .turn-rail{
+  padding:clamp(7px,.9vw,16px);
+  background:linear-gradient(#121615 0 54%,#121615f0 71%,#1214148c),url("art/menu-ruins.jpg") 28% bottom/auto 44% no-repeat,#111514;
+}
+/* DOC 016 — Style the matching screen elements: color, background, or visibility; size and spacing; border, shape, or shadow. */
+.shell[data-phase=battle] .top{border:0;padding:0;background:none}
+/* DOC 017 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance; border, shape, or shadow. */
+.shell[data-phase=battle] #turn-label{
+  color:var(--champagne);background:linear-gradient(#3a3329,#24221c);
+  border:1px solid var(--gilt);border-radius:5px;
+  font:700 clamp(11px,1.85vw,34px)/1.1 var(--map-art);
+  padding:clamp(5px,1.65vh,20px) 2px;text-transform:capitalize;
+}
+/* DOC 018 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.shell[data-phase=battle][data-local-turn=true] #turn-label{
+  color:#ffedbb;background:linear-gradient(#3a7778,#184140 44%,#102f32);
+  box-shadow:inset 0 1px 2px #c5f3d879,inset 0 -1px 2px #0b2121;
+}
+/* DOC 019 — Style the matching screen elements: size and spacing. */
+.shell[data-phase=battle] .timer-face{padding:clamp(5px,2vh,24px) 0}
+/* DOC 020 — Style the matching screen elements: size and spacing; text appearance. */
+.shell[data-phase=battle] .timer{margin:0;font:700 clamp(17px,2.75vw,53px)/1 var(--map-art);font-variant-numeric:tabular-nums}
+/* DOC 021 — Style the matching screen elements: size and spacing. */
+.shell[data-phase=battle] .timer-face svg{width:clamp(14px,2.1vw,37px);height:auto}
+/* DOC 022 — Style the matching screen elements: layout and placement; size and spacing. */
+.shell[data-phase=battle] .turn-actions{
+  position:relative;gap:clamp(5px,1.35vh,14px);margin-top:clamp(5px,1.65vh,18px)
+}
+/* DOC 023 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing. */
+.shell[data-phase=battle] .turn-actions::before{
+  position:absolute;inset-block-start:calc(-1 * clamp(4px,1.3vh,15px));inset-inline:24%;
+  height:1px;content:"";background:linear-gradient(90deg,transparent,#c69655 50%,transparent);
+}
+/* DOC 024 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance; border, shape, or shadow. */
+.shell[data-phase=battle] :is(.turn-actions,.battle-actions) button{
+  min-width:0;margin:0;padding:clamp(5px,1.18vh,16px) 3px;
+  border:1px solid var(--gilt);border-radius:5px;
+  font:700 clamp(12px,1.66vw,31px)/1.1 var(--map-art);color:var(--champagne);
+  background:linear-gradient(#35362e,#1b1e19 46%,#131615);
+  box-shadow:inset 0 1px 2px #ffe1aa8c,inset 0 -2px 4px #000a,0 2px 2px #0005;
+}
+/* DOC 025 — Style the matching screen elements using the declarations in this block. */
+.shell[data-phase=battle] :is(.turn-actions,.battle-actions) button:hover:not(:disabled){filter:brightness(1.17)}
+/* DOC 026 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.shell[data-phase=battle] :is(.turn-actions,.battle-actions) button:disabled{
+  filter:saturate(.14);opacity:.55;box-shadow:inset 0 1px 1px #d2cec26b;
+}
+/* DOC 027 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.shell[data-phase=battle] #arm-infusion:not(:disabled){
+  background:linear-gradient(#327576,#205556 44%,#102f32);border-color:#b29364;
+}
+/* DOC 028 — Style the matching screen elements: text appearance. */
+.shell[data-phase=battle] #rest-hint{font-size:clamp(9px,.91vw,16px)}
+/* DOC 029 — Style the matching screen elements: size and spacing; border, shape, or shadow. */
+.shell[data-phase=battle] .side-rail .panel-header{padding:clamp(5px,.8vh,9px) clamp(7px,1.16vw,23px) 1px;border:0}
+/* DOC 030 — Style the matching screen elements: size and spacing; text appearance. */
+.shell[data-phase=battle] .side-rail h1{font:700 clamp(13px,1.38vw,27px)/1.15 var(--map-art);margin:0}
+/* DOC 031 — Style the matching screen elements: layout and placement; size and spacing. */
+.shell[data-phase=battle] .side-rail .content{flex:0 0 auto;overflow:visible;padding:0 clamp(6px,1vw,19px) 8px}
+/* DOC 032 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance. */
+.shell[data-phase=battle] .shortcut-list{
+  font:clamp(11px,1.05vw,20px)/1.25 var(--map-art);
+  gap:clamp(3px,.7vh,8px) clamp(4px,.7vw,12px);color:#ecd9b0;
+}
+/* DOC 033 — Style the matching screen elements: layout and placement; size and spacing. */
+.shell[data-phase=battle] .move-keycaps{display:flex;gap:3px}
+/* DOC 034 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance; border, shape, or shadow. */
+.shell[data-phase=battle] kbd{font:inherit;padding:0 4px;border-color:#997e50;background:#131614}
+/* DOC 035 — Style the matching screen elements: size and spacing. */
+.shell[data-phase=battle] .battle-actions{gap:clamp(5px,.8vh,11px);margin-top:clamp(7px,1.45vh,17px);padding-top:clamp(5px,1.25vh,13px)}
+/* DOC 036 — Style the matching screen elements: size and spacing. */
+.shell[data-phase=battle] .battle-actions button{padding-inline:clamp(6px,1.05vw,19px)}
+/* DOC 037 — Style the matching screen elements: layout and placement; size and spacing. */
+.shell[data-phase=battle] .battle-actions svg{width:.95em;height:.95em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex:none}
+/* DOC 038 — Style the matching screen elements: color, background, or visibility; text appearance. */
+.shell[data-phase=battle] #armed-note{font-size:clamp(13px,1.48vw,25px);color:#a8efdf}
+/* DOC 039 — Style the matching screen elements: text appearance. */
+.shell[data-phase=battle] .other-controls summary{font:700 clamp(12px,1.15vw,20px)/1.1 var(--map-art)}
+/* DOC 040 — Style the matching screen elements: color, background, or visibility; text appearance; border, shape, or shadow. */
+.shell[data-phase=battle] .scene-feedback .note{
+  color:#ffe5b2;background:linear-gradient(#4d2c1a,#221a16);border-color:#b87d47;
+  font:700 clamp(11px,1.16vw,20px)/1.35 var(--map-art);
+}
+/* DOC 041 — Apply the rules inside this section only when this screen or device condition matches. */
+@media(max-height:555px) and (min-width:701px){
+  .shell[data-phase=battle] .vitals{padding-block:24px 6px}
+  .shell[data-phase=battle] .top .timer{font-size:clamp(17px,2.5vw,32px)}
+}
+/* DOC 042 — Apply the rules inside this section only when this screen or device condition matches. */
+@media(max-width:700px){
+  .shell[data-phase=battle]{
+    height:auto;min-height:100dvh;grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+    grid-template-rows:auto minmax(235px,54dvh) auto;
+    grid-template-areas:"vitals vitals" "arena arena" "turn side";
+  }
+  .shell[data-phase=battle] .vitals{padding-inline:9px}
+  .shell[data-phase=battle] :is(.turn-rail,.side-rail){overflow:visible}
+  .shell[data-phase=battle] .battle-actions button{min-height:33px}
+}

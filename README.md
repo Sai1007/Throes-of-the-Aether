@@ -1,42 +1,89 @@
 # Throes of the Aether
 
-A proposed browser-based 3D, turn-based tactical LAN PvP game for **CMPSC 457**.
+A two-player, turn-based tactics game set in a 3D ruined dungeon. Build a
+fighter, choose a Sword or Staff, and equip Fire, Water, Air, or Earth.
+Each match uses one host and two player seats on a 10 × 10 board.
 
-## Project concept
-Two players connect through a local-network lobby, customize a character, and battle on a 10×10 grid. The planned prototype emphasizes turn-based movement and combat, with Sword and Staff weapons and elemental abilities (Earth, Fire, Water, Air, Aether).
+## Find the code you want to change
 
-**Status:** planning/proposal. This repository starter does not claim playable features are implemented.
+Start with the README for the part you want to edit, then open its file README.
+The numbered entries match comments such as `DOC 014` in that source file.
+Search for the number in your editor. The numbers restart in each file.
 
-## Technology plan
-- **Rendering:** WebGL with team-written GLSL shaders and MV.js (no full 3D engine).
-- **Game client:** HTML, CSS, and JavaScript.
-- **LAN server:** Node.js with a WebSocket library such as `ws` (planned).
-- **Graphics requirements:** custom vertex geometry, model-view transforms, movable camera and projection, input, requestAnimationFrame animation, lighting/shading.
-- **Advanced features planned:** hierarchical modeling and object picking.
+- [Battlefield design README](docs/areas/battlefield-design.md) — Tiles, walls, pillars, lighting, camera, fighter meshes, and battle presentation.
+- [Menus and player setup README](docs/areas/menus-and-player-setup.md) — Main menu, Join and Create, player-seat selection, stat editor, and character portrait.
+- [Combat and movement README](docs/areas/combat-and-movement.md) — Board coordinates, legal movement, turn order, stamina, attacks, and infusions.
+- [Multiplayer and launch README](docs/areas/multiplayer-and-launch.md) — Host startup, joining, player seats, and how the two screens stay in sync.
+- [Audio and effects README](docs/areas/audio-and-effects.md) — Music, sound effects, dash trails, and elemental visuals.
+- [Tests README](docs/areas/tests.md) — Automated checks for the rules, rendering helpers, and local multiplayer.
 
-<!-- 
-## Repository layout
-```text
-assets/             Approved artwork, element symbols, sketches
-src/client/         Browser, WebGL, gameplay UI
-src/server/         LAN WebSocket server
-shared/             Shared game rules and message definitions (add when needed)
-tests/              Manual/automated tests
-docs/               Proposal, storyboard, AI use log, team agreement
-```
--->
+## Start the game
 
-## Team workflow
-All team members may contribute to all areas. Task ownership and meeting schedule will be decided collaboratively and documented in `docs/TEAM_AGREEMENT.md`.
+Use Node.js 20 or newer and a WebGL-capable browser such as Chrome or Edge.
+Extract the full ZIP first. The server dependencies are already bundled;
+there is no need to install them.
 
-Suggested workflow: create an issue for each feature, work on branches, review pull requests, merge only after testing. Do not commit credentials, personal data, or copyrighted artwork without permission.
+- **Two players on one Windows computer:** Run `Start_Local.cmd`. Open
+  [the game menu](http://127.0.0.1:8090/battlefield/menu.html) in a normal
+  browser window and in an incognito/private window. Choose **Create** in
+  the first and **Join** in the second. Enter `127.0.0.1:8090` as the join code.
+- **Two devices on a trusted private LAN:** Run `Start_LAN.cmd` on the host
+  instead. Get the host's Wi-Fi/Ethernet IPv4 address with `ipconfig`. The
+  second device opens `http://HOST_IP:8090/battlefield/menu.html` and uses
+  `HOST_IP:8090` as its join code. Only the host runs a server. A local-only
+  listener on `127.0.0.1` is not reachable from the second device. Do not
+  expose the game host to the public internet.
+- **macOS/Linux host:** From the project folder, run
+  `HOST=127.0.0.1 PORT=8090 node server/gameServer.js` for same-computer play.
+  Use `HOST=0.0.0.0` only for the trusted private LAN setup above.
 
-## Getting started
-The repository is a scaffold. Running instructions will be added when the first working client and server are committed.
+Choose **Player 1** or **Player 2**, then enter the battlefield. Keep the
+host terminal open during play; press **Ctrl+C** there to stop the server.
+See [Quick Start](QUICK_START.txt) for a quick walkthrough of a match.
 
-Currently the only running file is under `src/battlefield/index.html`. Doing so will run the current progress of the game. This repo along with this README is subject to change.
+## Play
 
-## Documentation
-- [AI Use Log](docs/AI_USE_LOG.md)
-- [Team Agreement](docs/TEAM_AGREEMENT.md)
-- [Implementation Checklist](docs/IMPLEMENTATION_CHECKLIST.md)
+- In **Player**, pick a weapon, an element and optional stat upgrades.
+  On the battlefield, choose a free highlighted spawn tile and click
+  **Ready**. Both players must be ready to start.
+- Use **WASD** or arrow keys to select a destination relative to your
+  camera, then **Enter** to move. Movement uses 10 stamina per tile by
+  default, up to 3 tiles. Movement and attacks share the same stamina.
+- **F** or click attacks. **E** arms the infusion. With Air armed, press
+  **E** again to switch Push/Pull; the HUD shows the selected mode.
+- **Rest** ends the turn and banks extra stamina for the next turn. It
+  cannot be used after moving or committing another action. Use **Defend**
+  to reduce incoming damage, or **End Turn** to pass.
+- **P** switches the camera projection. **R** recenters, and **Esc**
+  clears movement selection or skips a combat camera shot.
+- Music starts after browser interaction. The menu's music-note button
+  and the battle controls' **Game audio** toggle control music and effects.
+
+## Source and verification
+
+New to the code? Open the [beginner walkthrough](docs/code-walkthrough.md).
+
+- `src/battlefield/`: menus, WebGL rendering, HUD, camera, animation and audio.
+- `src/battlefield/art/`: dungeon materials and live fighter meshes.
+- `src/character/`: fighter stats, allocation and gear state.
+- `src/gameplay/battleRules.js`: weapon and ability catalogs, stamina,
+  turn validation, movement, attacks and status effects.
+- `server/gameServer.js`: shared match state, player seats and command
+  validation. One match per server process.
+- `tests/` and the module test files under `src/`: automated coverage.
+
+From the project folder, run the full suite with `node --test`. For an
+unbundled source checkout, install dependencies with `npm ci --prefix server`
+before running the server or tests.
+
+The battlefield has a tactical view and optional attack close-ups.
+Its soft visibility mask is a rendering effect, not server-enforced fog of
+war. Use the same-computer setup as the fallback if the venue network
+doesn't allow two devices to connect.
+
+## Credits and records
+
+- [Graphics and camera notes](src/battlefield/README.md)
+- [Fighter art notes](src/battlefield/art/README.md)
+- [Music and sound credits](src/battlefield/audio/CREDITS.md)
+- [Team agreement (draft)](docs/TEAM_AGREEMENT.md)

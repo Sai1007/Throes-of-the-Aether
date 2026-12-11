@@ -1,3 +1,4 @@
+// DOC 001 — Checks fighter stat helpers. These tests verify behavior; they are not part of what the player sees.
 const assert=require('node:assert/strict');
 const C=require('./character.js');
 const a=C.createCharacter('player1');

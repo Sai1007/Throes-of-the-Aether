@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<!-- DOC 001 — Load shared colors and screen styles before displaying the menu. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Throes of the Aether</title>
+  <!-- CSS files style the same page. The shared files come first, then each screen adds its own styling. -->
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="aether-theme.css">
+  <link rel="stylesheet" href="main-menu-reference.css">
+  <link rel="stylesheet" href="character-screen.css">
+  <link rel="stylesheet" href="join-screen.css">
+  <link rel="stylesheet" href="seat-screen.css">
+</head>
+<body>
+  <main>
+    <!-- Main menu. A data-go label tells menu.js which screen or flow a button should open. -->
+<!-- DOC 002 — Show the main options for creating, joining or customizing a player. -->
+    <section data-screen="home" class="reference-home" aria-labelledby="main-title">
+      <!-- The speaker button changes audio; the gear opens Settings. -->
+      <div class="home-tools">
+        <button id="menu-sound" type="button" aria-label="Game audio" aria-pressed="true" title="Mute music and sound effects"><svg viewBox="350 53 35 32" aria-hidden="true" focusable="false"><image href="art/menu-reference-board.png" width="1672" height="941"/></svg></button>
+        <button type="button" data-go="settings" aria-label="Settings" title="Settings"><svg viewBox="392 53 36 32" aria-hidden="true" focusable="false"><image href="art/menu-reference-board.png" width="1672" height="941"/></svg></button>
+      </div>
+      <div class="home-content">
+        <div class="home-title">
+          <svg class="home-seal" viewBox="0 0 440 200" aria-hidden="true" focusable="false">
+            <ellipse cx="220" cy="100" rx="92" ry="89" />
+            <path d="M220 9 312 100 220 191 128 100Z M47 100h346 M220 5v29m0 132v29 M143 39l77-29 77 29 M143 161l77 29 77-29" />
+          </svg>
+          <h1 id="main-title">Throes <span>of</span><br><span>the</span> Aether</h1>
+        </div>
+        <nav class="home-actions" aria-label="Main menu">
+          <button type="button" data-go="character" aria-label="Player"><svg viewBox="150 192 181 42" aria-hidden="true" focusable="false"><image href="art/menu-reference-board.png" width="1672" height="941"/></svg></button>
+          <button type="button" data-go="join" aria-label="Join"><svg viewBox="150 242 181 42" aria-hidden="true" focusable="false"><image href="art/menu-reference-board.png" width="1672" height="941"/></svg></button>
+          <button type="button" data-go="create" aria-label="Create"><svg viewBox="150 292 181 42" aria-hidden="true" focusable="false"><image href="art/menu-reference-board.png" width="1672" height="941"/></svg></button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Character setup. This whole section stays hidden until the player opens it. -->
+<!-- DOC 003 — Show the stat editor, loadout choices, portrait and preview. -->
+    <section data-screen="character" class="character-screen" hidden>
+      <header class="character-head">
+        <h2>Character</h2>
+        <div class="row character-changes">
+          <button type="button" id="reset-build" aria-label="Reset"><svg viewBox="884 50 99 33" aria-hidden="true" focusable="false"><image href="art/menu-reference-board.png" width="1672" height="941"/></svg></button>
+          <button type="button" id="save-build" aria-label="Save"><svg viewBox="992 50 94 33" aria-hidden="true" focusable="false"><image href="art/menu-reference-board.png" width="1672" height="941"/></svg></button>
+        </div>
+      </header>
+      <div class="character">
+        <div class="character-left">
+<!-- DOC 004 — The page leaves a slot for JavaScript to build the upgrade buttons and display points remaining. -->
+          <div class="stat-card">
+            <!-- JavaScript fills this empty space with the stat numbers and plus/minus buttons. -->
+            <div id="menu-stats"></div>
+            <p id="menu-points" class="quiet" role="status"></p>
+          </div>
+          <!-- The visible weapon and element buttons update the matching hidden selection fields. -->
+<!-- DOC 005 — The weapon and element controls share the same draft as the stat editor. -->
+          <div class="loadout">
+            <label for="menu-weapon" class="sr-only">Weapon</label><select id="menu-weapon" hidden></select>
+            <div id="weapon-choices" class="chips weapon-choices" role="group" aria-label="Weapon"></div>
+            <label for="menu-element" class="sr-only">Element</label><select id="menu-element" hidden></select>
+            <div id="element-choices" class="chips elements" role="group" aria-label="Element"></div>
+          </div>
+        </div>
+        <!-- The portrait is a flat menu preview, not the live fighter. Transparent drawings add the selected cape effect and weapon. -->
+<!-- DOC 006 — The portrait is layered with a weapon and elemental cape drawing; this is not the live mesh. -->
+        <figure id="fighter-preview">
+          <div class="hero-silhouette">
+            <img src="art/fighter-portrait.webp" alt="Armored fighter standing on a stone dais">
+            <svg class="cape-preview" viewBox="0 0 650 780" aria-hidden="true" focusable="false">
+              <defs>
+<!-- DOC 007 — Keep the elemental art inside the shape of the cape. -->
+                <clipPath id="cape-cloth">
+                  <path d="M203 315 Q207 335 207 352 L203 389 L194 421 L204 453 L200 486 L191 513 L175 517 L143 508 L125 499 L128 485 L120 478 Q159 432 181 385Z"/>
+                </clipPath>
+                <linearGradient id="cape-light" x2=".78" y2="1">
+                  <stop stop-color="var(--element)" stop-opacity=".15"/>
+                  <stop offset=".59" stop-color="var(--element)" stop-opacity=".38"/>
+                  <stop offset="1" stop-color="var(--element)" stop-opacity=".1"/>
+                </linearGradient>
+              </defs>
+<!-- DOC 008 — Define a separate pattern for each element and show only the selected one. -->
+              <g clip-path="url(#cape-cloth)">
+                <path d="M84 142H391V569H84Z" fill="url(#cape-light)" opacity=".63"/>
+                <g class="cape-mark water-mark" data-cape-element="Water" hidden>
+                  <path class="cape-flow" d="M270 201 C216 258 239 299 202 365 S136 441 108 495 M259 287 C204 319 214 361 177 407 S145 484 120 526 M234 338 Q202 413 156 452T143 547"/>
+                  <path class="cape-fine" d="M211 334q19 15-7 31m-39 64q19 8-5 28m59-45q8 10-4 25"/>
+                  <circle cx="170" cy="444" r="3"/><circle cx="201" cy="388" r="2.7"/><circle cx="140" cy="489" r="2.2"/>
+                </g>
+                <g class="cape-mark air-mark" data-cape-element="Air" hidden>
+                  <path class="cape-flow" d="M108 489 Q163 451 205 426 Q248 400 223 392 Q199 383 190 414 M124 521 Q170 493 211 483 Q243 475 222 465 M156 451 Q203 417 222 371 T244 276"/>
+                  <path class="cape-fine" d="M137 508q62-23 75-27m-41-35q31-11 33-23m-12-44 19-33"/>
+                </g>
+                <g class="cape-mark fire-mark" data-cape-element="Fire" hidden>
+                  <path class="cape-flow" d="M109 515 Q151 490 144 457 Q166 467 176 425 Q178 402 195 381 Q190 408 213 404 Q221 389 217 362 M131 523 Q178 498 179 467 Q191 482 217 438 Q207 473 226 463"/>
+                  <path class="cape-fine" d="m153 461 10-16m29-22 11-24m-41 109 16-19"/>
+                  <circle cx="196" cy="382" r="3"/><circle cx="183" cy="420" r="2.8"/><circle cx="139" cy="484" r="2.6"/>
+                </g>
+                <g class="cape-mark earth-mark" data-cape-element="Earth" hidden>
+                  <path class="cape-flow" d="m108 493 37-17 13-27 21-9 11-25 23-12 14-23 m-87 147 27-18 32-7 14-39 27-19 m-48-32-10-12 13-25 12-13 13-32"/>
+                  <path class="cape-fine" d="m143 475 27 15m10-48 15 12 31-12m-57 64 19 12m18-110 21 14"/>
+                  <path fill="none" d="m160 462 11-7 7 8-10 7Zm31 36 7-5 7 7-9 5Z"/>
+                </g>
+              </g>
+            </svg>
+            <svg class="gear-preview" viewBox="0 0 650 780" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="blade-steel"><stop stop-color="#655d52"/><stop offset=".5" stop-color="#eadcc0"/><stop offset=".54" stop-color="#8a7e69"/><stop offset="1" stop-color="#eadbc0"/></linearGradient>
+              </defs>
+              <g data-gear="Sword" transform="translate(454 383) rotate(-33)">
+                <path d="M-7 -24H7L5 5H-5Z" fill="#3c2720" stroke="#c19a62" stroke-width="2"/>
+                <path d="M-23 4L-19 1 20 1 23 4 19 12-19 12Z" fill="#947242" stroke="#e0b97e" stroke-width="2"/>
+                <path d="M-8 10L8 10 6 164 0 190-6 164Z" fill="url(#blade-steel)" stroke="#d3bd98" stroke-width="2"/>
+              </g>
+              <g data-gear="Staff" transform="translate(456 384) rotate(9)" hidden>
+                <path d="M0 -194 L0 229" fill="none" stroke="#211810" stroke-width="20"/>
+                <path d="M-3 -191 L-2 225" fill="none" stroke="#ab7b47" stroke-width="6"/>
+                <path d="M-9 210H9L7 226 0 237-7 226Z M-10-27H10V16H-10Z" fill="#443122" stroke="#b58e56" stroke-width="3"/>
+                <path d="M-15-188 -34-220 -29-246 -22-218 0-200 22-218 29-246 34-220 15-188 8-169-8-169Z" fill="#89613a" stroke="#e0b471" stroke-width="3"/>
+                <path class="staff-core" d="M0 -276 29 -233 0 -195 -29 -233Z" fill="var(--element)" stroke="#f9e6b7" stroke-width="3"/>
+                <path d="M0 -276 7 -233 0 -195 -29 -233Z" fill="#fffbe2" fill-opacity=".39"/>
+                <path d="M-8-13H8M-8-5H8M-8 3H8" fill="none" stroke="#e3ba78" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption id="fighter-loadout"></figcaption>
+        </figure>
+        <nav class="character-nav" aria-label="Character actions">
+          <button type="button" data-go="join" aria-label="Join"><svg viewBox="971 151 114 39" aria-hidden="true" focusable="false"><image href="art/menu-reference-board.png" width="1672" height="941"/></svg></button>
+          <button type="button" data-go="create" aria-label="Create"><svg viewBox="971 198 114 39" aria-hidden="true" focusable="false"><image href="art/menu-reference-board.png" width="1672" height="941"/></svg></button>
+          <button type="button" data-go="home" aria-label="Back"><svg viewBox="971 249 114 41" aria-hidden="true" focusable="false"><image href="art/menu-reference-board.png" width="1672" height="941"/></svg></button>
+        </nav>
+      </div>
+      <p id="saved-feedback" class="quiet live" role="status"></p>
+    </section>
+
+    <!-- Join asks for the host's code (its network address and port). It does not claim a seat yet. -->
+<!-- DOC 009 — Show the form for entering the host code. -->
+    <section data-screen="join" class="join-screen" aria-labelledby="join-title" hidden>
+      <button type="button" id="join-back" class="join-back" aria-label="Back"><span aria-hidden="true">‹</span> Back</button>
+      <div class="join-content">
+        <h2 id="join-title">Code</h2>
+        <div class="ornament" aria-hidden="true"><i></i></div>
+<!-- DOC 010 — Enter the host address here. The menu script validates the code before opening the seat screen. -->
+        <form id="host-form">
+          <label for="host-ip" class="sr-only">Code</label>
+          <input id="host-ip" name="host" placeholder="Enter host IP, e.g. 192.168.1.42:8080" required autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" aria-describedby="menu-error">
+          <p id="menu-error" class="live" role="alert"></p>
+          <button type="submit" class="join-play" aria-label="Play">
+            <svg viewBox="1328 265 203 45" aria-hidden="true" focusable="false"><image href="art/menu-reference-board.png" width="1672" height="941"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Choose a player name and seat. Enter Battlefield opens the game page with that selection. -->
+<!-- DOC 011 — Show name and seat selection before entering the battle. -->
+    <section data-screen="seat" class="seat-screen" aria-labelledby="seat-title" hidden>
+      <button type="button" id="seat-back" class="seat-back" aria-label="Back"><span aria-hidden="true">‹</span> Back</button>
+      <div class="seat-content">
+        <h2 id="seat-title" class="sr-only">Player Select</h2>
+<!-- DOC 012 — Choose a name and seat. menu.js uses these values to launch the battlefield. -->
+        <form id="join-form">
+          <label class="name-caption" for="player-name">Player Name</label>
+          <input id="player-name" maxlength="16" placeholder="Enter a name (optional)" autocomplete="nickname" spellcheck="false">
+          <div class="ornament" aria-hidden="true"><i></i></div>
+          <fieldset>
+            <legend>Select Player</legend>
+            <label class="player-choice">
+              <input class="sr-only" type="radio" name="player" value="1" required>
+              <span>Player 1</span>
+            </label>
+            <label class="player-choice">
+              <input class="sr-only" type="radio" name="player" value="2">
+              <span>Player 2</span>
+            </label>
+          </fieldset>
+          <button type="submit" class="seat-enter" aria-label="Enter Battlefield">
+            <svg viewBox="97 741 191 48" aria-hidden="true" focusable="false"><image href="art/menu-reference-board.png" width="1672" height="941"/></svg>
+          </button>
+          <p id="seat-host" class="quiet"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Settings controls the optional close-up camera during attacks. -->
+<!-- DOC 013 — Show the optional combat camera setting. -->
+    <section data-screen="settings" hidden>
+      <p class="kicker">OPTIONS</p><h2>Camera settings</h2>
+      <label class="check"><input id="camera-option" type="checkbox"> Automatic combat close-up</label>
+      <p class="quiet">In battle, P switches view, R resets it, left-drag orbits, right-drag pans, and the wheel zooms.</p>
+      <button data-go="home">Back</button>
+    </section>
+  </main>
+  <!-- Load character data and shared rules before the menu script tries to read them. -->
+<!-- DOC 014 — Load ../character/character.js so its data or functions are ready for the scripts that follow. -->
+  <script src="../character/character.js"></script>
+<!-- DOC 015 — Load characterAdapter.js so its data or functions are ready for the scripts that follow. -->
+  <script src="characterAdapter.js"></script>
+<!-- DOC 016 — Load ../gameplay/battleRules.js so its data or functions are ready for the scripts that follow. -->
+  <script src="../gameplay/battleRules.js"></script>
+<!-- DOC 017 — Load gameAudio.js so its data or functions are ready for the scripts that follow. -->
+  <script src="gameAudio.js"></script>
+<!-- DOC 018 — Load menu.js so its data or functions are ready for the scripts that follow. -->
+  <script src="menu.js"></script>
+</body>
+</html>

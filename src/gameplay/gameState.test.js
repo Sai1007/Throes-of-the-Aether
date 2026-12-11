@@ -1,3 +1,4 @@
+// DOC 001 — Checks board state and occupied tiles. These tests verify behavior; they are not part of what the player sees.
 const assert=require('node:assert/strict');
 const state=require('./gameState.js');
 const layout=require('../battlefield/layout.js');
@@ -7,6 +8,8 @@ assert.equal(state.getPlayerIdAt(5,9),'player2');
 assert.equal(state.getPlayerIdAt(0,0),null);
 assert.equal(state.setPlayerPosition('player2',3,2),false);
 assert.equal(state.setPlayerPosition('player1',10,3),false);
+assert.equal(state.setPlayerPosition('player1',9,9),true);
+assert.equal(state.setObstacles([{x:9,z:9,type:'pillar',length:1,axis:'x'}]),false);
 assert.equal(state.setObstacles([{x:4,z:4,type:'wall',length:2,axis:'x'}]),true);
 assert.equal(state.isObstacle(5,4),true);
 assert.equal(state.setPlayerPosition('player1',5,4),false);

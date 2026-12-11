@@ -1,0 +1,41 @@
+THROES OF THE AETHER | QUICK START
+Dependencies are already included. The Windows launchers use port 8090.
+On the host, you need Node.js 20+ and Chrome or Edge. Do not run npm ci
+from this copy: it would erase the included dependencies before downloading.
+
+ONE LAPTOP (fastest and does not need Wi-Fi)
+1. Extract the entire ZIP. Double-click Start_Local.cmd. Leave it running.
+2. Open http://127.0.0.1:8090/battlefield/menu.html in a normal window and
+   an incognito/InPrivate window. Use normal for Create, private for Join.
+3. In Join enter 127.0.0.1:8090, then Play. Enter Battlefield in both.
+
+TWO LAPTOPS (trusted private LAN only)
+1. Close the local host terminal if it is running. Double-click Start_LAN.cmd
+   on the host. Do not run a second server on the other laptop.
+2. Find the host IPv4 with ipconfig. On the second laptop, open
+   http://HOST_IP:8090/battlefield/menu.html and enter HOST_IP:8090 in Join.
+3. If the network blocks laptop-to-laptop connections, use the
+   one-laptop option instead. Do not expose the server to the public internet.
+
+AUDIO
+- Click any menu button once to start the music. Browser autoplay is blocked
+  until the first click. Ready starts sound on the battlefield page.
+- The menu music-note button and Battle > Other controls > Game audio toggle
+  both music and effects. Hidden windows are quiet.
+- The Pyre: Kevin MacLeod (incompetech.com), Creative Commons Attribution 4.0.
+  Town in ruins loop: Brandon Morris, CC0. Full credits are in
+  src/battlefield/audio/CREDITS.md.
+
+QUICK MATCH (default camera; keep it unchanged until after attacks)
+- Player 1: Player > Staff > Air > Save > Create.
+  Player 2: Player > Sword > Fire > Save > Join.
+- On the 10x10 board, count columns from x=0. Pick column x=6 on both ends.
+  Player 1 uses (6,0); Player 2 uses (6,8), the inner of their two spawn rows.
+  Click Ready on both.
+- P1: S three times, Enter, then End Turn. P2: W three times, Enter,
+  then End Turn. The units are now two tiles apart in a clear lane.
+- P1: E, then F (or click Attack) for a one-tile Air push. End Turn.
+- P2: W twice, Enter, E, F. The Fire Sword hits and marks the target with burn.
+- Pause explaining until after the attacks; the turns have a 30-second timer.
+  To show the graphics rubric, then use P to swap the projection and drag
+  the view to show this is a live 3D scene.

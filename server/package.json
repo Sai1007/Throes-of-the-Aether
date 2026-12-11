@@ -1,0 +1,7 @@
+{
+  "name": "throes-of-the-aether-server",
+  "private": true,
+  "dependencies": {
+    "express": "^4.18.1"
+  }
+}

@@ -1,0 +1,142 @@
+/* Style the stat editor and armor preview. These rules only apply while the character section is visible. */
+/* Step 2: reference layout, scaled to the window. Scoped to Character only. */
+/* DOC 001 — Style the matching screen elements: color, background, or visibility; size and spacing. */
+body:has([data-screen=character]:not([hidden])) {padding:0;background:#1a1b1b}
+/* DOC 002 — Style the matching screen elements: color, background, or visibility; size and spacing; border, shape, or shadow. */
+main:has(>section[data-screen=character]:not([hidden])) {width:100%;padding:0;clip-path:none;background:none}
+/* DOC 003 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; border, shape, or shadow. */
+main>section.character-screen {
+  position:relative;box-sizing:border-box;isolation:isolate;clip-path:none;
+  min-height:100dvh;padding:clamp(25px,5dvh,51px) clamp(20px,7vw,102px) 22px;
+  background:
+    linear-gradient(90deg,#111512b3 0%,#14151288 27%,#18181712 52%,#15151433 72%,#1314148a 100%),
+    linear-gradient(180deg,#1718155c 0%,#1a1a1910 48%,#13141387 100%),
+    url("art/menu-ruins.jpg") center / cover no-repeat;
+}
+/* DOC 004 — Style the matching screen elements: layout and placement; border, shape, or shadow. */
+.character-screen::before {
+  content:"";pointer-events:none;position:absolute;inset:clamp(5px,1.4vw,19px);
+  border:1px solid #b58e56;border-radius:9px;box-shadow:inset 0 0 0 1px #282019,0 0 0 1px #282019;
+}
+/* DOC 005 — Style the matching screen elements: layout and placement; size and spacing; border, shape, or shadow. */
+.character-screen .character-head {
+  display:flex;align-items:center;justify-content:space-between;
+  width:min(100%,1190px);margin:0 auto 12px;border:0;padding:0;
+}
+/* DOC 006 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; text appearance; border, shape, or shadow. */
+.character-screen .character-head h2 {
+  text-transform:uppercase;letter-spacing:.035em;font-size:clamp(17px,3vw,29px);
+  position:relative;margin:0;color:#fae2ae;background:#29231a;
+  padding:9px 22px 9px 12px;border:1px solid #bd955c;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);
+}
+/* DOC 007 — Style the matching screen elements: layout and placement; size and spacing. */
+.character-screen .character {
+  width:min(100%,1190px);min-height:min(68dvh,650px);margin:auto;
+  grid-template-columns:minmax(245px,.85fr) minmax(220px,1.15fr) minmax(120px,.48fr);
+  align-items:center;gap:clamp(16px,3vw,50px);
+}
+/* DOC 008 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance; border, shape, or shadow. */
+.character-screen .stat-card {
+  background:none;border:0;box-shadow:none;
+  padding:0 0 3px;
+  text-shadow:0 2px 3px #080a08,0 0 12px #080a08;
+}
+/* DOC 009 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; text appearance; border, shape, or shadow. */
+.character-screen .stat-row {
+  grid-template-columns:1fr 30px minmax(44px,auto) 30px;min-height:clamp(33px,5.3dvh,51px);
+  padding:4px 0;font-family:Georgia,serif;font-size:clamp(16px,2vw,24px);
+  font-variant-numeric:tabular-nums;
+  border:0;
+  background:linear-gradient(90deg,#c09a5b8c,#9b815142 72%,transparent) left bottom / 100% 1px no-repeat;
+}
+/* DOC 010 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance; border, shape, or shadow. */
+.character-screen .stat-row button {
+  min-height:29px;padding:1px;color:#f7db9d;font:22px Georgia,serif;text-shadow:0 2px 4px #090a09;
+  border:0;border-radius:50%;background:none;box-shadow:none;
+}
+/* DOC 011 — Style the matching screen elements: color, background, or visibility. */
+.character-screen .stat-row button:hover:not(:disabled) {
+  background:#f2d4a128;color:#ffecd0;
+}
+/* DOC 012 — Style the matching screen elements: color, background, or visibility. */
+.character-screen .stat-row button:disabled {opacity:.35}
+/* DOC 013 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance. */
+.character-screen #menu-points {font:clamp(13px,1.45vw,17px) Georgia,serif;color:#d1f6e6;margin:12px 0 5px}
+/* DOC 014 — Style the matching screen elements: text appearance. */
+.character-screen #saved-feedback {text-shadow:0 2px 4px #101110}
+/* DOC 015 — Style the matching screen elements: size and spacing. */
+.character-screen .loadout {margin-top:13px;gap:9px}
+/* DOC 016 — Style the matching screen elements: layout and placement; size and spacing. */
+.character-screen .chips {gap:6px;flex-wrap:wrap}
+/* DOC 017 — Style the matching screen elements: size and spacing; text appearance. */
+.character-screen .chips button {padding:6px 8px;min-height:34px;font-size:clamp(13px,1.4vw,17px)}
+/* DOC 018 — Style the matching screen elements: size and spacing. */
+.character-screen .weapon-choices button {min-width:85px}
+/* DOC 019 — Style the matching screen elements: size and spacing. */
+.character-screen #fighter-preview {margin:0;width:100%;max-height:none}
+/* DOC 020 — Style the matching screen elements: layout and placement; size and spacing. */
+.character-screen .hero-silhouette {width:min(100%,calc(63dvh * .833333));margin:auto;aspect-ratio:650/780;position:relative}
+/* DOC 021 — Style the matching screen elements: layout and placement; size and spacing. */
+.character-screen #fighter-preview img {display:block;width:100%;height:100%;max-height:none;min-height:0;aspect-ratio:auto;object-fit:contain}
+/* DOC 022 — Style the matching screen elements: layout and placement; size and spacing. */
+.character-screen .gear-preview {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* DOC 023 — Style the matching screen elements: size and spacing; text appearance. */
+.character-screen figcaption {margin-top:2px;font-size:clamp(14px,1.6vw,19px);text-shadow:0 2px 4px #000,0 0 10px #000}
+/* DOC 024 — Style the matching screen elements: size and spacing. */
+.character-screen .character-nav {width:100%;margin:0;gap:9px;max-width:205px}
+/* DOC 025 — Style the matching screen elements: layout and placement; size and spacing. */
+.character-screen .character-changes {display:flex;gap:8px;margin:0;align-items:center}
+/* DOC 026 — Style the matching screen elements: color, background, or visibility; size and spacing; border, shape, or shadow. */
+.character-screen .character-changes button,.character-screen .character-nav button {
+  padding:0;border:0;background:none;min-height:0;box-shadow:0 2px 8px #0006;
+}
+/* DOC 027 — Style the matching screen elements: layout and placement; size and spacing. */
+.character-screen .character-changes button {width:clamp(69px,9vw,123px);flex:none}
+/* DOC 028 — Style the matching screen elements: layout and placement; size and spacing. */
+.character-screen .character-changes button svg,.character-screen .character-nav button svg {display:block;width:100%;height:auto;pointer-events:none}
+/* DOC 029 — Style the matching screen elements: color, background, or visibility. */
+.character-screen .character-changes button:hover,.character-screen .character-nav button:hover {background:none;filter:brightness(1.17)}
+/* DOC 030 — Style the matching screen elements: size and spacing. */
+.character-screen #saved-feedback {width:min(100%,1190px);margin:9px auto 0}
+/* DOC 031 — Apply the rules inside this section only when this screen or device condition matches. */
+@media(max-width:760px){
+ .character-screen .character{grid-template-columns:minmax(142px,1fr) minmax(92px,.9fr);min-height:0;gap:12px}
+ .character-screen .character-head{margin-bottom:19px}
+ .character-screen .character-nav{width:100%;max-width:none;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .character-screen .stat-row{grid-template-columns:1fr 23px 26px 23px}
+ .character-screen .stat-row button{padding:1px;font-size:18px}
+ .character-screen .character-left {background:radial-gradient(ellipse at 25% 40%,#11151277,transparent 86%)}
+ .character-screen .chips button{padding:3px 5px;min-height:29px;font-size:12px}
+ .character-screen .weapon-choices button{min-width:0}
+}
+
+/* Current character position and equipment/element preview. */
+/* DOC 032 — Style the matching screen elements: visual movement. */
+.character-screen #fighter-preview {transform:translateY(clamp(25px,7.2dvh,62px))}
+/* DOC 033 — Style the matching screen elements: layout and placement; size and spacing. */
+.character-screen .cape-preview {
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+/* DOC 034 — Style the matching screen elements using the declarations in this block. */
+.cape-preview .cape-mark {fill:var(--element);stroke:var(--element);stroke-linecap:round;stroke-linejoin:round}
+/* DOC 035 — Style the matching screen elements: color, background, or visibility; visual movement. */
+.cape-preview .cape-flow {fill:none;stroke-width:3.1;opacity:.83;stroke-dasharray:27 7;animation:cape-flow 3.8s linear infinite}
+/* DOC 036 — Style the matching screen elements: color, background, or visibility. */
+.cape-preview .cape-fine {fill:none;stroke-width:1.8;opacity:.65}
+/* DOC 037 — Style the matching screen elements using the declarations in this block. */
+.cape-preview :is(.air-mark,.water-mark) .cape-flow {stroke-dasharray:48 9}
+/* DOC 038 — Style the matching screen elements: visual movement. */
+.cape-preview .fire-mark .cape-flow {animation-duration:2.7s;animation-direction:reverse}
+/* DOC 039 — Style the matching screen elements: visual movement. */
+.cape-preview .earth-mark .cape-flow {animation-duration:7s}
+/* DOC 040 — Style the matching screen elements using the declarations in this block. */
+.gear-preview .staff-core {filter:drop-shadow(0 0 6px var(--element))}
+/* DOC 041 — Define the stages of this animation; other style rules choose when to play it. */
+@keyframes cape-flow {from{stroke-dashoffset:0}to{stroke-dashoffset:-68}}
+/* DOC 042 — Apply the rules inside this section only when this screen or device condition matches. */
+@media(max-width:760px){.character-screen #fighter-preview {transform:translateY(clamp(8px,2.4dvh,22px))}}
+/* DOC 043 — Apply the rules inside this section only when this screen or device condition matches. */
+@media(max-height:590px) and (min-width:761px){.character-screen #fighter-preview {transform:translateY(29px)}}
+/* DOC 044 — Apply the rules inside this section only when this screen or device condition matches. */
+@media(prefers-reduced-motion:reduce){.cape-preview .cape-flow {animation:none}}

@@ -1,0 +1,4 @@
+# DOC 001 — Exclude npm debugging logs.
+npm-debug.log*
+# DOC 002 — Exclude local environment configuration.
+.env

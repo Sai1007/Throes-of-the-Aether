@@ -1,0 +1,125 @@
+/* Shared colors and decorative borders. Variables beginning with two hyphens let screens reuse the same palette. */
+/* Shared screen treatment: tooled gold, blue-green enamel, and dark stone. */
+/* DOC 001 — Set shared style values that rules lower in the file can reuse. */
+:root{
+  --paper:#faedca;--bright:#ffdb96;--gold:#b08a50;--line:#55442c;
+  --panel:#1a1b19;--muted:#c9bb9f;--frame:polygon(11px 0,calc(100% - 11px) 0,100% 11px,100% calc(100% - 11px),calc(100% - 11px) 100%,11px 100%,0 calc(100% - 11px),0 11px);
+  --stone-grain:repeating-linear-gradient(109deg,#d6c09c05 0 1px,#0002 1px 3px,#fff0 3px 9px);
+  --chisel:linear-gradient(155deg,#6b4d2e 0%,#dbb77b 18%,#6e4f2d 44%,#b39361 68%,#eece92 82%,#604123 100%);
+}
+/* DOC 002 — Style the matching screen elements: color, background, or visibility. */
+body{color:var(--paper)}
+/* DOC 003 — Style the matching screen elements: layout and placement; size and spacing; border, shape, or shadow. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* DOC 004 — Style the matching screen elements: color, background, or visibility; size and spacing; border, shape, or shadow. */
+main:has(>section[data-screen]){width:min(100%,35rem);background:var(--chisel);padding:2px;border:none;border-radius:0;outline:none;clip-path:var(--frame);box-shadow:none}
+/* DOC 005 — Style the matching screen elements: size and spacing. */
+main:has(>section[data-screen=character]:not([hidden])){width:min(100%,59rem)}
+/* DOC 006 — Style the matching screen elements: color, background, or visibility; size and spacing; border, shape, or shadow. */
+section[data-screen]{background:var(--stone-grain),linear-gradient(#111311ed,#181915f2),url("art/menu-ruins.jpg") center/cover;clip-path:var(--frame);padding:clamp(19px,4vw,40px);min-height:275px}
+/* DOC 007 — Style the matching screen elements: color, background, or visibility. */
+section[data-screen=home],section[data-screen=join],section[data-screen=seat]{background:var(--stone-grain),linear-gradient(#101214c7,#10121250 70%,#121312a3),url("art/menu-ruins.jpg") center/cover}
+/* DOC 008 — Style the matching screen elements: size and spacing. */
+section[data-screen=home]{padding-top:20px;padding-bottom:34px}
+/* DOC 009 — Style the matching screen elements: layout and placement; size and spacing. */
+.title-mark{position:relative;display:grid;place-items:center;min-height:155px;margin:0 auto;isolation:isolate}
+/* DOC 010 — Style the matching screen elements: layout and placement; size and spacing. */
+.title-mark svg{position:absolute;width:min(100%,330px);height:163px;z-index:-1;stroke:#e8a655;stroke-width:1.05;fill:none;filter:drop-shadow(0 0 7px #a45c28)}
+/* DOC 011 — Style the matching screen elements: size and spacing; text appearance. */
+.title-mark h1{margin:0;font-size:clamp(34px,6.4vw,57px);line-height:.91;letter-spacing:.025em;text-transform:uppercase;text-shadow:0 3px 5px #080705,0 0 18px #9d602950}
+/* DOC 012 — Style the matching screen elements: text appearance. */
+h1 small{font-size:.46em;letter-spacing:0}
+/* DOC 013 — Style the matching screen elements: size and spacing. */
+nav[aria-label="Main menu"]{margin:8px auto 4px;width:min(100%,258px);gap:8px}
+/* DOC 014 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+button,.player-choice{background:var(--stone-grain),linear-gradient(#3d3a32,#1e201e 63%,#22221d);border:1px solid #af8953;border-radius:5px;box-shadow:inset 0 0 0 1px #efd6a524,inset 0 2px 4px #e6c69328,0 2px 5px #0608068c;color:var(--paper)}
+/* DOC 015 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+button:hover:not(:disabled),.player-choice:hover{background:linear-gradient(#51483b,#2a2a21);border-color:#efd09b}
+/* DOC 016 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+button.primary,.chips button[aria-pressed=true],.player-choice:has(input:checked),#arm-infusion:not(:disabled),.shell[data-local-turn="true"] #turn-label{
+  background:linear-gradient(150deg,#608d80 -30%,#263e3f 25%,#123635 59%,#24443b 83%,#6b774d 130%);border-color:#d3b279;color:#fff2cc;box-shadow:inset 0 0 0 1px #86b4a74a,inset 0 2px 7px #87dfb85c,0 2px 7px #020a08a0;
+}
+/* DOC 017 — Style the matching screen elements: border, shape, or shadow. */
+button:focus-visible,summary:focus-visible{outline:2px solid #ffe2a5;outline-offset:2px}
+/* DOC 018 — Style the matching screen elements: text appearance. */
+section h2,section nav button,section .row button,.turn-actions button,.turn-rail .top,.panel-header h1{font-family:Georgia,'Times New Roman',serif}
+/* DOC 019 — Style the matching screen elements: text appearance. */
+section nav button,.turn-actions button{font-size:clamp(15px,2vw,20px);font-weight:700}
+/* DOC 020 — Style the matching screen elements: size and spacing; border, shape, or shadow. */
+.icon-button{width:35px;height:35px;padding:6px;border-color:#947543}
+/* DOC 021 — Style the matching screen elements: size and spacing. */
+.icon-button svg,.timer-face svg{width:100%;height:100%;fill:none;stroke:#f0d19b;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round}
+/* DOC 022 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.icon-button[aria-pressed=true]{outline:1px solid #8dc3be;background:#276259}
+/* DOC 023 — Style the matching screen elements: size and spacing. */
+.utilities{gap:6px}
+/* DOC 024 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing. */
+.ornament{width:76%;max-width:260px;height:1px;background:linear-gradient(90deg,#1d202100,#c19a56,#1d202100);margin:-5px auto 22px;position:relative}
+/* DOC 025 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; border, shape, or shadow; visual movement. */
+.ornament i{position:absolute;inset:-3px auto auto 50%;width:7px;height:7px;transform:rotate(45deg);border:1px solid #e7c084;background:#724a25}
+/* DOC 026 — Style the matching screen elements: layout and placement; size and spacing; border, shape, or shadow. */
+.character-head{display:flex;gap:15px;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #ab89565c;padding-bottom:8px}
+/* DOC 027 — Style the matching screen elements: size and spacing; text appearance. */
+.character-head h2{margin:0;text-align:left}/* DOC 028 — Style the matching screen elements: size and spacing. */.character-head .row{margin:0}/* DOC 029 — Style the matching screen elements using the declarations in this block. */.character-head .row button{white-space:nowrap}
+/* DOC 030 — Style the matching screen elements: layout and placement; size and spacing. */
+.character{grid-template-columns:minmax(230px,1.5fr) minmax(160px,1.2fr) minmax(105px,.75fr);align-items:center;gap:14px}
+/* DOC 031 — Style the matching screen elements: color, background, or visibility; size and spacing; border, shape, or shadow. */
+.stat-card{padding:10px 11px;border:1px solid #917546;background:linear-gradient(135deg,#292622,#171a18);border-radius:4px}
+/* DOC 032 — Style the matching screen elements: layout and placement; size and spacing; border, shape, or shadow. */
+.stat-row{grid-template-columns:1fr 29px 29px 29px;gap:4px;padding:4px 0;margin:0;border-bottom:1px solid #b18f543b;min-height:34px}
+/* DOC 033 — Style the matching screen elements: text appearance. */
+.stat-row>span{font-family:Georgia,serif;font-weight:bold}
+/* DOC 034 — Style the matching screen elements: size and spacing; text appearance. */
+.stat-row button{min-height:23px;font-size:13px}
+/* DOC 035 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance. */
+#menu-points{font-size:12px;margin:9px 0;color:#b8e9de}
+/* DOC 036 — Style the matching screen elements: layout and placement; size and spacing. */
+.loadout{display:grid;gap:7px}/* DOC 037 — Style the matching screen elements: layout and placement; size and spacing. */.chips{display:flex;flex-wrap:wrap;gap:5px}
+/* DOC 038 — Style the matching screen elements: size and spacing; text appearance. */
+.chips button{min-height:33px;padding:4px 7px;font-family:Georgia,serif;font-weight:bold;font-size:13px}
+/* DOC 039 — Style the matching screen elements: color, background, or visibility; size and spacing. */
+.chips button span{margin-right:5px;color:#efd294}
+/* DOC 040 — Style the matching screen elements: size and spacing; text appearance. */
+#fighter-preview{width:100%;margin:0;max-height:none;text-align:center;--element:#ef9350}
+/* DOC 041 — Style the matching screen elements: layout and placement; size and spacing. */
+#fighter-preview img{display:block;max-height:min(50vh,365px);min-height:144px;object-fit:contain;width:100%;filter:drop-shadow(0 5px 14px #0008)}
+/* DOC 042 — Style the matching screen elements: color, background, or visibility; size and spacing; text appearance. */
+#fighter-preview figcaption{font:700 13px Georgia,serif;color:var(--element);margin-top:4px}
+/* DOC 043 — Style the matching screen elements: size and spacing. */
+nav.character-nav{margin:0;gap:8px}
+/* DOC 044 — Style the matching screen elements: size and spacing. */
+#saved-feedback{margin-top:8px}
+/* DOC 045 — Style the matching screen elements using the declarations in this block. */
+#fighter-preview img[src]{aspect-ratio:5/7}
+/* DOC 046 — Style the matching screen elements: color, background, or visibility. */
+body:has(.shell){background:#181714}
+/* DOC 047 — Style the matching screen elements: border, shape, or shadow. */
+.shell{border:1px solid #b2915b;box-shadow:inset 0 0 0 1px #242019}
+/* DOC 048 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.vitals,.turn-rail,.side-rail{background:var(--stone-grain),linear-gradient(145deg,#292721,#141615 75%);border-color:#9c794a}
+/* DOC 049 — Style the matching screen elements: border, shape, or shadow. */
+.vitals{box-shadow:inset 0 1px #c29b5780}
+/* DOC 050 — Style the matching screen elements: size and spacing; border, shape, or shadow. */
+.meter .bar{outline:1px solid #a48452;outline-offset:1px;border-radius:3px;height:12px;box-shadow:0 2px 5px #000}
+/* DOC 051 — Style the matching screen elements: border, shape, or shadow. */
+.meter .bar i{box-shadow:inset 0 2px 3px #ffebbc40}
+/* DOC 052 — Style the matching screen elements: color, background, or visibility; size and spacing; border, shape, or shadow. */
+.top{padding:6px 6px 10px;background:var(--stone-grain),linear-gradient(#282720,#181a18);border-color:#977748}
+/* DOC 053 — Style the matching screen elements: size and spacing; text appearance; border, shape, or shadow. */
+#turn-label{padding:7px 4px;border:1px solid #6c5840;border-radius:4px;font-weight:700;font-size:clamp(11px,1.25vw,17px);font-variant:small-caps;letter-spacing:.03em}
+/* DOC 054 — Style the matching screen elements: layout and placement; size and spacing. */
+.timer-face{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 0}
+/* DOC 055 — Style the matching screen elements: size and spacing. */
+.timer-face svg{width:clamp(15px,2vw,22px);height:clamp(15px,2vw,22px)}
+/* DOC 056 — Style the matching screen elements: size and spacing. */
+.top .timer{margin-top:0}
+/* DOC 057 — Style the matching screen elements: size and spacing. */
+.turn-actions button{padding-inline:3px}
+/* DOC 058 — Style the matching screen elements: layout and placement; border, shape, or shadow. */
+.scene::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 36px 4px #08090771;border:1px solid #98734370;pointer-events:none}
+/* DOC 059 — Style the matching screen elements: border, shape, or shadow. */
+#battle-event,#armed-note{border-color:#ac8c56}
+/* DOC 060 — Style the matching screen elements: text appearance. */
+.panel-header h1{font-size:20px}
+/* DOC 061 — Apply the rules inside this section only when this screen or device condition matches. */
+@media(max-width:690px){.character{grid-template-columns:minmax(130px,1fr) minmax(105px,.85fr);gap:10px}.character-nav{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}.stat-card{padding:6px}.chips button{font-size:12px}.character-head .row button{padding:7px 6px}.character-head{gap:7px}section[data-screen]{padding:17px}}

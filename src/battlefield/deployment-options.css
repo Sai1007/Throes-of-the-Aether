@@ -1,0 +1,20 @@
+/* Move Ready and Change position into view after a starting tile has been selected. */
+/* DOC 001 — Style the matching screen elements: layout and placement. */
+.shell[data-online=true][data-phase=deployment]:has(#spawn-options:not([hidden])) #spawn-overlay{
+  top:auto;bottom:clamp(14px,4vh,36px);
+}
+/* DOC 002 — Style the matching screen elements: layout and placement; size and spacing; border, shape, or shadow. */
+.shell[data-online=true][data-phase=deployment]:has(#spawn-options:not([hidden])) #spawn-prompt{
+  position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);
+}
+/* DOC 003 — Style the matching screen elements: color, background, or visibility; size and spacing; border, shape, or shadow. */
+#spawn-options{
+  padding:0;border:0;background:none;box-shadow:none;
+  gap:clamp(7px,2vw,24px);margin:0
+}
+/* DOC 004 — Style the matching screen elements: color, background, or visibility; size and spacing; border, shape, or shadow. */
+#spawn-options button{
+  white-space:nowrap;min-height:35px;padding:5px clamp(9px,2vw,28px);
+  border-color:#bb9559;color:#fff2cb;box-shadow:0 3px 10px #0009;
+}
+

@@ -1,0 +1,87 @@
+/* Set the position and width of the live HP and stamina bars and place the decorative title plaque. */
+/* Piece 01: only the top HUD. Positions are from the 1911 × 823 blueprint.
+   The approved title plaque is an artwork sprite. HP and STA are live DOM. */
+/* DOC 001 — Style the matching screen elements: border, shape, or shadow. */
+.shell[data-phase=battle]{
+  --ref-px:clamp(.55px,.052328vw,1.2px);
+  border-top-color:transparent;
+}
+/* DOC 002 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; border, shape, or shadow. */
+.shell[data-phase=battle] .vitals{
+  isolation:isolate;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+  gap:clamp(17px,2.9vw,63px);
+  height:calc(132 * var(--ref-px));
+  padding:calc(69 * var(--ref-px)) 19.9% calc(12 * var(--ref-px)) 19.1%;
+  background:linear-gradient(180deg,#131616 0%,#151817 54%,#121413 100%);
+  border:none;
+  border-bottom:1px solid #98714b;
+  box-shadow:0 1px 0 #1b1a15;
+}
+/* DOC 003 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; border, shape, or shadow. */
+.shell[data-phase=battle] .vitals::before{
+  content:"";position:absolute;
+  top:calc(52 * var(--ref-px));left:calc(19 * var(--ref-px));right:0;
+  height:calc(5 * var(--ref-px));z-index:-1;
+  background:linear-gradient(#6d4e2b 0%,#e6b573 24%,#ffe3ac 49%,#86613a 74%,#361f10 100%);
+  clip-path:polygon(0 0,calc(100% - 9px) 0,100% 100%,0 100%);
+}
+/* DOC 004 — Style the matching screen elements: color, background, or visibility; layout and placement; size and spacing; text appearance; border, shape, or shadow. */
+.shell[data-phase=battle] .vitals .battle-plaque{
+  position:absolute;left:calc(17 * var(--ref-px));top:calc(20 * var(--ref-px));
+  width:calc(370 * var(--ref-px));height:calc(56 * var(--ref-px));
+  padding:0;color:transparent;font-size:0;clip-path:none;z-index:2;
+  background: url("art/approved-battle-blueprint.png") no-repeat;
+  background-size:calc(1911 * var(--ref-px)) calc(823 * var(--ref-px));
+  background-position:calc(-17 * var(--ref-px)) calc(-20 * var(--ref-px));
+}
+/* DOC 005 — Style the matching screen elements using the declarations in this block. */
+.shell[data-phase=battle] .vitals .battle-plaque::before{content:none}
+/* DOC 006 — Style the matching screen elements: size and spacing. */
+.shell[data-phase=battle] .vitals .meter{
+  min-width:0;gap:calc(19 * var(--ref-px));
+}
+/* DOC 007 — Style the matching screen elements: color, background, or visibility; text appearance. */
+.shell[data-phase=battle] .vitals .meter .stat span:first-child{
+  font:700 clamp(15px,calc(33 * var(--ref-px)),39px)/1 Georgia,serif;
+  letter-spacing:-.018em;color:#f7dfaa;text-shadow:0 1px 2px #070905;
+}
+/* DOC 008 — Style the matching screen elements: color, background, or visibility; text appearance. */
+.shell[data-phase=battle] .vitals .meter .stat span:nth-child(2){
+  font:700 clamp(12px,calc(27 * var(--ref-px)),32px)/1 Georgia,serif;
+  color:#fff2d1;white-space:nowrap;pointer-events:none;
+  text-shadow:0 1px 2px #1c0e08,0 -1px 1px #482215;
+}
+/* DOC 009 — Style the matching screen elements: color, background, or visibility; size and spacing; border, shape, or shadow. */
+.shell[data-phase=battle] .vitals .meter .bar{
+  height:calc(32 * var(--ref-px));min-height:16px;min-width:0;
+  padding:calc(3 * var(--ref-px));
+  border:1px solid #dbad69;border-radius:calc(8 * var(--ref-px));
+  background:linear-gradient(#101111,#29201a);
+  box-shadow:0 0 0 1px #4d3825, 0 2px 2px #070805, inset 0 0 0 1px #59402a;
+}
+/* DOC 010 — Style the matching screen elements: color, background, or visibility; layout and placement; border, shape, or shadow. */
+.shell[data-phase=battle] .vitals .meter .bar i{
+  display:block;border-radius:calc(4 * var(--ref-px));
+  background:linear-gradient(#fbac92 0%,#dc6959 13%,#c03930 39%,#9d281d 63%,#ab3027 84%,#e2684e 100%);
+  box-shadow:inset 0 1px 2px #ffd9b78b,inset 0 -1px 3px #692117;
+}
+/* DOC 011 — Style the matching screen elements: color, background, or visibility; border, shape, or shadow. */
+.shell[data-phase=battle] .vitals .meter .bar.stamina i{
+  background:linear-gradient(#a0edf0 0%,#4faeb5 13%,#147f8b 36%,#0e6d78 65%,#148696 83%,#58b9bc 100%);
+  box-shadow:inset 0 1px 2px #d7ffef8f,inset 0 -1px 3px #114752;
+}
+/* DOC 012 — Apply the rules inside this section only when this screen or device condition matches. */
+@media(max-width:700px){
+  .shell[data-phase=battle] .vitals{
+    height:75px;padding:35px 10px 8px;gap:10px;
+  }
+  .shell[data-phase=battle] .vitals .battle-plaque{left:7px;top:4px}
+  .shell[data-phase=battle] .vitals::before{top:21px;left:8px}
+  .shell[data-phase=battle] .vitals .meter{gap:5px}
+}
+/* DOC 013 — Apply the rules inside this section only when this screen or device condition matches. */
+@media(max-height:490px) and (min-width:701px){
+  .shell[data-phase=battle]{--ref-px:clamp(.50px,.045vw,.75px)}
+}
