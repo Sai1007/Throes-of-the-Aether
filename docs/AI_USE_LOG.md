@@ -8,6 +8,12 @@
 | 2026-11-03 | Sai | ChatGPT | Help organize the game idea after discussions with other group members and prepare the proposal presentation | Organized game concept, gameplay features, development plan, and PowerPoint slides | Reviewed the presentation and requested changes to gameplay descriptions, slide layouts, and timeline | Presentation materials |
 | 2026-11-06 | Sai | ChatGPT | Help prepare written project documentation based on the game idea discussed with the group | Draft GA1 project report and documentation | Reviewed the draft and identified changes needed before team approval | `docs/` (draft) |
 
+| Team Usage |
+ Raven   | ChatGPT             | AI helped to generate the grid, and helped with the (now cut) character customization stuff
+ Matthew | ChatGPT             | Character concepts and help with different mechanics
+ Adil    | AI Studio / ChatGPT | Server sided code, multiplayer testing and compatibility
+ Sai     | ChatGPT             | Organized basically most of the code, and helped pull it all together
+
 ## How to add an entry
 1. Add a **new row for each meaningful use** of an AI tool (planning, code, debugging, artwork, explanation, writing).
 2. Describe the **actual request**, not merely "used ChatGPT."
